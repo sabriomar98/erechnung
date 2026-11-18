@@ -8,7 +8,7 @@ Lire `PROGRESS.md` au début de chaque session.
 
 ## Statut
 
-Sprint 0 en cours — **en attente de validation du plan** (nom de marque, domaine, questions ouvertes dans `PROGRESS.md`).
+Sprint 1 (Viewer) terminé. Refonte design en cours : audit + 2 directions livrés, en attente du choix. Voir `PROGRESS.md`.
 
 ## Stack (versions vérifiées le 2026-11-18 avec `npm view`, épinglées en exact)
 
@@ -62,6 +62,21 @@ npm 11 bloque les scripts d'install non approuvés : `esbuild` approuvé (`npm i
 | @e-invoice-eu/core                                                                 | WTFPL                              | Libre                                                                                                                                                                                                  |
 | UBL 2.1 XSD (OASIS), CII D16B XSD (UN/CEFACT)                                      | licences OASIS / UNECE permissives | Attribution                                                                                                                                                                                            |
 
+## Routage i18n (important)
+
+- **Pas de `proxy.ts`** : bug Next 16 en auto-hébergé (boucle 307, vercel/next.js#95528). Les URLs localisées sont des `rewrites`/`redirects` statiques générées par `src/i18n/url-rules.ts` depuis `routing.pathnames`. Ajouter une page = ajouter son entrée dans `pathnames` (+ test `url-rules.test.ts`).
+- Routes internes hors `[locale]` (`/design-preview`, `/design-system`) : à exclure dans `internalRoots`.
+- `dynamicParams` interdit (incompatible `cacheComponents`) : la locale est validée dans `src/i18n/request.ts`.
+- Indexation opt-in : `NEXT_PUBLIC_ALLOW_INDEXING=true` en production uniquement (sinon robots `Disallow` + meta `noindex`).
+
+## Design & mouvement (règles pour toutes les pages)
+
+- Direction : voir `docs/design-direction.md` (choix en attente). Aucune valeur de mouvement en dur : `src/lib/motion.ts`.
+- `motion` via `MotionProvider` (`LazyMotion` + `domAnimation`, `strict` → utiliser `m.*`, jamais `motion.*`), `reducedMotion="user"`.
+- Animer seulement `transform`/`opacity` (`filter: blur` réservé à l'entrée des titres). Boucles en pause hors écran (`useInView`).
+- Pas de GSAP (licence propriétaire). Pas de setState synchrone dans un effet (règle lint React Compiler).
+- Captures : `node scripts/screenshots.mjs docs/screenshots/<dir>` (serveur prod sur :3100).
+
 ## Conventions
 
 - Commits : `feat(module): description en français` (`fix`, `chore`, `docs`, `test`, `refactor`).
@@ -71,7 +86,7 @@ npm 11 bloque les scripts d'install non approuvés : `esbuild` approuvé (`npm i
 
 ## Commandes
 
-- `npm run dev` — dev (port via `-p`), `npm run build`, `npm run lint`, `npx tsc --noEmit`.
+- `npm run dev` (dev), `npm run build`, `npm run lint`, `npm run typecheck`, `npm test` (Vitest), `npm run e2e` (Playwright, lance `next start` sur :3100), `npm run samples` (régénère `public/samples`), `vercel deploy` (preview).
 
 ## Différenciation (analyse concurrence 2026-11-18)
 
