@@ -5,13 +5,11 @@ import { hasLocale } from "next-intl";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ locale }) => {
-  if (!locale) {
-    const paramValue = await rootParams.locale();
-    if (hasLocale(routing.locales, paramValue)) locale = paramValue;
-    else notFound();
-  }
+  // Always validate: an explicit locale may come from an untrusted route param.
+  const candidate = locale ?? (await rootParams.locale());
+  if (!hasLocale(routing.locales, candidate)) notFound();
   return {
-    locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    locale: candidate,
+    messages: (await import(`../../messages/${candidate}.json`)).default,
   };
 });

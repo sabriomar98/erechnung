@@ -165,7 +165,7 @@ export function mapUbl(root: Node, kind: "invoice" | "creditNote"): Invoice {
               })
             : undefined,
         )
-        .filter(Boolean),
+        .filter((a) => a !== undefined),
       mandate: txt(firstMeans?.PaymentMandate?.ID),
       debitedAccount: txt(firstMeans?.PaymentMandate?.PayerFinancialAccount?.ID),
       terms: arr(root.PaymentTerms)

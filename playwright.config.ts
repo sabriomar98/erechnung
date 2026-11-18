@@ -3,10 +3,10 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 3100;
 export default defineConfig({
   testDir: "e2e",
-  use: { baseURL: `http://127.0.0.1:${PORT}` },
+  use: { baseURL: `http://localhost:${PORT}` },
   webServer: {
-    command: `npm run start -- -p ${PORT} -H 127.0.0.1`,
-    url: `http://127.0.0.1:${PORT}`,
+    command: `npm run start -- -p ${PORT}`,
+    url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
   },
   projects: [

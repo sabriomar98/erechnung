@@ -177,7 +177,7 @@ export function mapCii(root: Node): Invoice {
               })
             : undefined,
         )
-        .filter(Boolean),
+        .filter((a) => a !== undefined),
       mandate: terms.map((t: Node) => txt(t.DirectDebitMandateID)).find(Boolean),
       debitedAccount: txt(means[0]?.PayerPartyDebtorFinancialAccount?.IBANID),
       terms: terms

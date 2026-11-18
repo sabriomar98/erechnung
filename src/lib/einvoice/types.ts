@@ -4,7 +4,7 @@
 export type Syntax = "UBL" | "CII";
 
 export interface Address {
-  lines: string[]; // BT-35/36/162 (street lines)
+  lines?: string[]; // BT-35/36/162 (street lines); omitted when empty
   postcode?: string; // BT-38
   city?: string; // BT-37
   subdivision?: string; // BT-39

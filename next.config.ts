@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { localeRedirects, localeRewrites } from "./src/i18n/url-rules";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -9,7 +10,8 @@ const isDev = process.env.NODE_ENV === "development";
 // 'wasm-unsafe-eval' + worker-src are for the in-browser validator (libxml2 WASM in a Web Worker).
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""}`,
+  // In dev, Vercel Analytics loads debug scripts from its CDN; in production they are same-origin.
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
@@ -45,6 +47,12 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    return localeRewrites();
+  },
+  async redirects() {
+    return localeRedirects();
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

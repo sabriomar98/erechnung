@@ -88,7 +88,8 @@
       "pdf": "Save as PDF",
       "copyLink": "Copy link to viewer",
       "copied": "Link copied",
-      "validateHint": "This view does not check the file for errors. Validation against the official rules (KoSIT) is coming soon."
+      "validateHint": "This view does not check the file for errors. Validation against the official rules (KoSIT) is coming soon.",
+      "pdfFooter": "Readable rendering of an e-invoice, created with E-Rechnungslupe. The XML data of the original file is authoritative."
     },
     "invoice": {
       "invoice": "Invoice",
@@ -173,7 +174,8 @@
       "a3": "No. The file is processed only in your browser and never sent to our server. You can verify this yourself, e.g. in the network tab of your browser's developer tools.",
       "q4": "Is the displayed invoice legally binding?",
       "a4": "The structured XML data of the e-invoice is authoritative. The view is a reading aid. Please keep the original file for archiving (GoBD)."
-    }
+    },
+    "breadcrumbHome": "Home"
   },
   "legal": {
     "standDate": "As of 18 Nov 2026",

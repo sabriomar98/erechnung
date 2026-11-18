@@ -88,7 +88,8 @@
       "pdf": "Als PDF speichern",
       "copyLink": "Link zum Viewer kopieren",
       "copied": "Link kopiert",
-      "validateHint": "Diese Ansicht prüft die Datei nicht auf Fehler. Die Prüfung nach den offiziellen Regeln (KoSIT) folgt in Kürze."
+      "validateHint": "Diese Ansicht prüft die Datei nicht auf Fehler. Die Prüfung nach den offiziellen Regeln (KoSIT) folgt in Kürze.",
+      "pdfFooter": "Lesbare Darstellung einer E-Rechnung, erstellt mit E-Rechnungslupe. Maßgeblich sind die XML-Daten der Originaldatei."
     },
     "invoice": {
       "invoice": "Rechnung",
@@ -173,7 +174,8 @@
       "a3": "Nein. Die Datei wird ausschließlich in Ihrem Browser verarbeitet und nie an unseren Server übertragen. Sie können das selbst nachprüfen, z. B. im Netzwerk-Tab der Entwicklertools Ihres Browsers.",
       "q4": "Ist die angezeigte Rechnung rechtlich verbindlich?",
       "a4": "Maßgeblich sind die strukturierten XML-Daten der E-Rechnung. Die Ansicht ist eine Lesehilfe. Für die Archivierung bewahren Sie bitte die Originaldatei auf (GoBD)."
-    }
+    },
+    "breadcrumbHome": "Startseite"
   },
   "legal": {
     "standDate": "Stand: 18.11.2026",
