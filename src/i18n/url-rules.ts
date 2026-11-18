@@ -28,7 +28,9 @@ function entries() {
 }
 
 export function localeRewrites(): { beforeFiles: Rewrite[] } {
-  const prefixes = [...routing.locales, "_next", "_vercel", "api"].join("|");
+  // Internal design routes live outside [locale] and must not be rewritten to German.
+  const internalRoots = ["_next", "_vercel", "api", "design-preview", "design-system"];
+  const prefixes = [...routing.locales, ...internalRoots].join("|");
   return {
     beforeFiles: [
       ...entries()

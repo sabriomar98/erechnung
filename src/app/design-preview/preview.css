@@ -1,0 +1,246 @@
+/* Design direction previews. Scoped to .dir-a / .dir-b; [data-theme="dark"] switches palette. */
+
+/* ---------- Direction A — "Präzisionsinstrument" (ink indigo + signal mint) ---------- */
+.dir-a {
+  --bg: oklch(0.985 0.004 265);
+  --bg-elev: oklch(1 0 0 / 0.72);
+  --fg: oklch(0.21 0.025 268);
+  --fg-muted: oklch(0.48 0.02 268);
+  --line: oklch(0.21 0.025 268 / 0.09);
+  --line-strong: oklch(0.21 0.025 268 / 0.16);
+  --brand: oklch(0.43 0.18 270);
+  --brand-fg: oklch(0.99 0 0);
+  --accent: oklch(0.6 0.13 165);
+  --accent-soft: oklch(0.78 0.15 165 / 0.18);
+  --ok: oklch(0.55 0.14 155);
+  --warn: oklch(0.62 0.14 70);
+  --err: oklch(0.55 0.2 25);
+  --aurora-1: oklch(0.65 0.2 275 / 0.35);
+  --aurora-2: oklch(0.8 0.15 170 / 0.3);
+  --shadow:
+    0 1px 0 oklch(1 0 0 / 0.6) inset, 0 1px 2px oklch(0.2 0.03 268 / 0.06),
+    0 8px 24px -6px oklch(0.2 0.03 268 / 0.12), 0 24px 48px -12px oklch(0.2 0.03 268 / 0.14);
+
+  --ha-paper: oklch(1 0 0);
+  --ha-ink: var(--fg);
+  --ha-muted: oklch(0.21 0.025 268 / 0.08);
+  --ha-border: var(--line);
+  --ha-hl: oklch(0.43 0.18 270 / 0.09);
+  --ha-hl-border: oklch(0.43 0.18 270 / 0.28);
+  --ha-tag-bg: var(--brand);
+  --ha-tag-fg: var(--brand-fg);
+  --ha-code-bg: oklch(0.19 0.02 268);
+  --ha-code-fg: oklch(0.86 0.01 268);
+  --ha-code-border: oklch(1 0 0 / 0.08);
+  --ha-code-dot: oklch(1 0 0 / 0.16);
+  --ha-xml-tag: oklch(0.75 0.11 270);
+  --ha-xml-attr: oklch(0.8 0.1 70);
+  --ha-xml-value: oklch(0.85 0.14 165);
+  --ha-stamp: var(--accent);
+  --ha-stamp-bg: oklch(0.99 0.02 165 / 0.92);
+  --ha-stamp-shadow: 0 10px 30px -10px oklch(0.6 0.13 165 / 0.6);
+  --ha-shadow: var(--shadow);
+}
+.dir-a[data-theme="dark"] {
+  --bg: oklch(0.155 0.016 268);
+  --bg-elev: oklch(0.21 0.018 268 / 0.6);
+  --fg: oklch(0.965 0.005 268);
+  --fg-muted: oklch(0.72 0.02 268);
+  --line: oklch(1 0 0 / 0.08);
+  --line-strong: oklch(1 0 0 / 0.14);
+  --brand: oklch(0.74 0.14 272);
+  --brand-fg: oklch(0.17 0.02 268);
+  --accent: oklch(0.84 0.15 165);
+  --accent-soft: oklch(0.84 0.15 165 / 0.12);
+  --aurora-1: oklch(0.5 0.2 275 / 0.35);
+  --aurora-2: oklch(0.6 0.15 170 / 0.22);
+  --shadow: 0 1px 0 oklch(1 0 0 / 0.06) inset, 0 20px 50px -12px oklch(0 0 0 / 0.6);
+  --ha-paper: oklch(0.97 0.004 268);
+  --ha-ink: oklch(0.21 0.025 268);
+  --ha-code-bg: oklch(0.235 0.022 268);
+  --ha-code-border: oklch(1 0 0 / 0.14);
+  --ha-stamp-bg: oklch(0.2 0.03 165 / 0.9);
+}
+
+/* ---------- Direction B — "Papier & Siegel" (Preußischblau + Messing) ---------- */
+.dir-b {
+  --bg: oklch(0.975 0.009 85);
+  --bg-elev: oklch(0.993 0.006 85);
+  --fg: oklch(0.23 0.035 252);
+  --fg-muted: oklch(0.47 0.025 250);
+  --line: oklch(0.3 0.03 70 / 0.12);
+  --line-strong: oklch(0.3 0.03 70 / 0.22);
+  --brand: oklch(0.36 0.09 252);
+  --brand-fg: oklch(0.98 0.008 85);
+  --accent: oklch(0.6 0.12 70);
+  --accent-soft: oklch(0.8 0.12 80 / 0.22);
+  --ok: oklch(0.52 0.12 150);
+  --warn: oklch(0.62 0.13 65);
+  --err: oklch(0.53 0.18 28);
+  --aurora-1: oklch(0.82 0.1 80 / 0.45);
+  --aurora-2: oklch(0.7 0.08 250 / 0.25);
+  --shadow:
+    0 1px 1px oklch(0.4 0.04 70 / 0.08), 0 4px 8px -2px oklch(0.4 0.04 70 / 0.08),
+    0 18px 40px -16px oklch(0.3 0.05 60 / 0.25);
+
+  --ha-paper: oklch(0.995 0.004 85);
+  --ha-ink: var(--fg);
+  --ha-muted: oklch(0.3 0.03 70 / 0.1);
+  --ha-border: var(--line);
+  --ha-hl: oklch(0.8 0.12 80 / 0.28);
+  --ha-hl-border: oklch(0.6 0.12 70 / 0.45);
+  --ha-tag-bg: var(--brand);
+  --ha-tag-fg: var(--brand-fg);
+  --ha-code-bg: oklch(0.24 0.04 252);
+  --ha-code-fg: oklch(0.9 0.01 85);
+  --ha-code-border: oklch(1 0 0 / 0.1);
+  --ha-code-dot: oklch(0.8 0.12 80 / 0.4);
+  --ha-xml-tag: oklch(0.78 0.08 245);
+  --ha-xml-attr: oklch(0.82 0.11 80);
+  --ha-xml-value: oklch(0.88 0.1 150);
+  --ha-stamp: oklch(0.36 0.09 252);
+  --ha-stamp-bg: oklch(0.96 0.03 85 / 0.95);
+  --ha-stamp-shadow: 0 8px 22px -8px oklch(0.36 0.09 252 / 0.45);
+  --ha-shadow: var(--shadow);
+}
+.dir-b[data-theme="dark"] {
+  --bg: oklch(0.18 0.03 255);
+  --bg-elev: oklch(0.225 0.032 255);
+  --fg: oklch(0.95 0.012 85);
+  --fg-muted: oklch(0.75 0.02 85);
+  --line: oklch(1 0 0 / 0.09);
+  --line-strong: oklch(1 0 0 / 0.16);
+  --brand: oklch(0.82 0.08 245);
+  --brand-fg: oklch(0.2 0.03 255);
+  --accent: oklch(0.82 0.12 80);
+  --accent-soft: oklch(0.82 0.12 80 / 0.14);
+  --aurora-1: oklch(0.55 0.1 80 / 0.25);
+  --aurora-2: oklch(0.45 0.1 250 / 0.35);
+  --shadow: 0 1px 0 oklch(1 0 0 / 0.05) inset, 0 24px 50px -16px oklch(0 0 0 / 0.6);
+  --ha-stamp: oklch(0.82 0.12 80);
+  --ha-stamp-bg: oklch(0.22 0.03 255 / 0.92);
+}
+
+/* ---------- Shared preview primitives ---------- */
+.dir-a,
+.dir-b {
+  background: var(--bg);
+  color: var(--fg);
+  transition:
+    background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+}
+.bg-dots {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 10%, black 35%, transparent 85%);
+}
+.aurora {
+  background:
+    radial-gradient(40% 50% at 25% 20%, var(--aurora-1), transparent 70%),
+    radial-gradient(35% 45% at 75% 30%, var(--aurora-2), transparent 70%);
+  filter: blur(40px);
+}
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] .grain {
+  mix-blend-mode: screen;
+  opacity: 0.04;
+}
+
+.hairline {
+  border: 1px solid var(--line);
+}
+.glass {
+  background: color-mix(in oklch, var(--bg) 70%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--accent-soft),
+    transparent 60%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+.btn-press {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-press:active {
+  transform: scale(0.97);
+}
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, oklch(1 0 0 / 0.35), transparent 70%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .btn-sheen::after {
+    animation: none;
+    transition: none;
+  }
+}
