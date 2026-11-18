@@ -1,0 +1,7 @@
+.next
+node_modules
+public/vendor
+public/rules
+rules-src
+package-lock.json
+test/fixtures

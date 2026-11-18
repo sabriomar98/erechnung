@@ -4,7 +4,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { InvoiceService } from "@e-invoice-eu/core";
-import { PDFDocument, StandardFonts, PDFName, PDFDict, PDFArray, PDFRawStream, decodePDFRawStream } from "pdf-lib";
+import {
+  PDFDocument,
+  StandardFonts,
+  PDFName,
+  PDFDict,
+  PDFArray,
+  PDFRawStream,
+  decodePDFRawStream,
+} from "pdf-lib";
 import { XMLParser } from "fast-xml-parser";
 
 const [jsonPath, outDir, ublPath] = process.argv.slice(2);
@@ -58,7 +66,10 @@ async function extractXml(bytes) {
   return found;
 }
 const embedded = await extractXml(fs.readFileSync(path.join(outDir, "zugferd-en16931.pdf")));
-console.log("(c) embedded files:", embedded.map((e) => `${e.name} ${e.xml.length}B`));
+console.log(
+  "(c) embedded files:",
+  embedded.map((e) => `${e.name} ${e.xml.length}B`),
+);
 fs.writeFileSync(path.join(outDir, "zugferd-extracted.xml"), embedded[0].xml);
 
 // (b) parse UBL + CII -> normalized summary. removeNSPrefix keeps it prefix-agnostic.
@@ -68,7 +79,14 @@ const parser = new XMLParser({
   removeNSPrefix: true,
   processEntities: false,
   parseTagValue: false,
-  isArray: (n) => ["InvoiceLine", "CreditNoteLine", "IncludedSupplyChainTradeLineItem", "TaxSubtotal", "ApplicableTradeTax"].includes(n),
+  isArray: (n) =>
+    [
+      "InvoiceLine",
+      "CreditNoteLine",
+      "IncludedSupplyChainTradeLineItem",
+      "TaxSubtotal",
+      "ApplicableTradeTax",
+    ].includes(n),
 });
 const t = (v) => (v == null ? undefined : typeof v === "object" ? v["#text"] : v);
 function normalize(xml) {
@@ -79,7 +97,10 @@ function normalize(xml) {
     const st = tx.ApplicableHeaderTradeSettlement;
     return {
       syntax: "CII",
-      profile: t(d.CrossIndustryInvoice.ExchangedDocumentContext.GuidelineSpecifiedDocumentContextParameter.ID),
+      profile: t(
+        d.CrossIndustryInvoice.ExchangedDocumentContext.GuidelineSpecifiedDocumentContextParameter
+          .ID,
+      ),
       number: t(d.CrossIndustryInvoice.ExchangedDocument.ID),
       seller: t(ag.SellerTradeParty.Name),
       buyer: t(ag.BuyerTradeParty.Name),
@@ -94,8 +115,14 @@ function normalize(xml) {
     syntax: "UBL",
     profile: t(root.CustomizationID),
     number: t(root.ID),
-    seller: t(root.AccountingSupplierParty.Party.PartyName?.Name ?? root.AccountingSupplierParty.Party.PartyLegalEntity?.RegistrationName),
-    buyer: t(root.AccountingCustomerParty.Party.PartyName?.Name ?? root.AccountingCustomerParty.Party.PartyLegalEntity?.RegistrationName),
+    seller: t(
+      root.AccountingSupplierParty.Party.PartyName?.Name ??
+        root.AccountingSupplierParty.Party.PartyLegalEntity?.RegistrationName,
+    ),
+    buyer: t(
+      root.AccountingCustomerParty.Party.PartyName?.Name ??
+        root.AccountingCustomerParty.Party.PartyLegalEntity?.RegistrationName,
+    ),
     leitwegId: t(root.BuyerReference),
     lines: (root.InvoiceLine ?? root.CreditNoteLine).length,
     grandTotal: t(root.LegalMonetaryTotal.TaxInclusiveAmount),

@@ -32,7 +32,9 @@ self.onmessage = async ({ data: { xml } }) => {
         "sync",
       );
       for (const m of r.principalResult.matchAll(/<svrl:failed-assert\b[^>]*>/g)) {
-        out.rules.push((/id="([^"]+)"/.exec(m[0]) || [])[1] + ":" + (/flag="([^"]+)"/.exec(m[0]) || [])[1]);
+        out.rules.push(
+          (/id="([^"]+)"/.exec(m[0]) || [])[1] + ":" + (/flag="([^"]+)"/.exec(m[0]) || [])[1],
+        );
       }
     } catch (e) {
       out.saxonError = String(e);
