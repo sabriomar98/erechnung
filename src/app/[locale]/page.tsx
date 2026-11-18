@@ -224,15 +224,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </RevealItem>
             <ol className="mt-12 grid gap-4 md:grid-cols-3">
               {(["y2025", "y2027", "y2028"] as const).map((k, i) => (
-                <RevealItem key={k}>
-                  <li
-                    className={cn("paper h-full rounded-xl p-7", i === 1 && "ring-brass/60 ring-2")}
-                  >
-                    <p className="text-brass font-mono text-sm font-medium">
-                      {t(`timeline.${k}Date`)}
-                    </p>
-                    <p className="mt-3 leading-relaxed">{t(`timeline.${k}`)}</p>
-                  </li>
+                <RevealItem
+                  key={k}
+                  as="li"
+                  className={cn("paper h-full rounded-xl p-7", i === 1 && "ring-brass/60 ring-2")}
+                >
+                  <p className="text-brass font-mono text-sm font-medium">
+                    {t(`timeline.${k}Date`)}
+                  </p>
+                  <p className="mt-3 leading-relaxed">{t(`timeline.${k}`)}</p>
                 </RevealItem>
               ))}
             </ol>
@@ -262,14 +262,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </RevealItem>
             <ol className="mt-12 grid gap-10 md:grid-cols-3">
               {(["1", "2", "3"] as const).map((n) => (
-                <RevealItem key={n}>
-                  <li>
-                    <span className="bg-brass-soft text-brass inline-flex size-11 items-center justify-center rounded-full text-lg font-semibold">
-                      {n}
-                    </span>
-                    <h3 className="text-h3 mt-4 font-semibold">{t(`steps.s${n}Title`)}</h3>
-                    <p className="text-muted-foreground mt-2 leading-relaxed">{t(`steps.s${n}`)}</p>
-                  </li>
+                <RevealItem key={n} as="li">
+                  <span className="bg-brass-soft text-brass inline-flex size-11 items-center justify-center rounded-full text-lg font-semibold">
+                    {n}
+                  </span>
+                  <h3 className="text-h3 mt-4 font-semibold">{t(`steps.s${n}Title`)}</h3>
+                  <p className="text-muted-foreground mt-2 leading-relaxed">{t(`steps.s${n}`)}</p>
                 </RevealItem>
               ))}
             </ol>

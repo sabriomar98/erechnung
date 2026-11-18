@@ -19,10 +19,20 @@ export function Reveal({ children, className }: { children: ReactNode; className
   );
 }
 
-export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
+/** `as="li"` keeps list semantics valid when items sit directly inside <ol>/<ul>. */
+export function RevealItem({
+  children,
+  className,
+  as = "div",
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: "div" | "li";
+}) {
+  const Tag = as === "li" ? m.li : m.div;
   return (
-    <m.div className={className} variants={revealVariants}>
+    <Tag className={className} variants={revealVariants}>
       {children}
-    </m.div>
+    </Tag>
   );
 }
