@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Validation worker spike</title>
+<pre id="out">running…</pre>
+<script>
+  const run = (file) =>
+    fetch(file)
+      .then((r) => r.text())
+      .then(
+        (xml) =>
+          new Promise((res) => {
+            const w = new Worker("./worker.js");
+            w.onmessage = (e) => res({ file, ...e.data });
+            w.onerror = (e) => res({ file, workerError: e.message });
+            w.postMessage({ xml });
+          }),
+      );
+  Promise.all(["sample.xml", "sample-err.xml"].map(run)).then((r) => {
+    window.__result = r;
+    document.getElementById("out").textContent = JSON.stringify(r, null, 2);
+  });
+</script>
