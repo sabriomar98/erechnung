@@ -77,3 +77,9 @@ test("unknown URL shows the animated 404", async ({ page }) => {
     "Diese Rechnung existiert nicht",
   );
 });
+
+test("internal design system page is served and not indexable", async ({ page }) => {
+  const res = await page.goto("/design-system");
+  expect(res?.status()).toBe(200);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});

@@ -2,13 +2,13 @@
 
 ## Sprint en cours : refonte design (avant Sprint 2)
 
-Statut : **audit + 2 directions livrés, en attente du choix d'Omar (A ou B)**.
+Statut : **direction B « Papier & Siegel » appliquée** (choix d'Omar le 18/11/2026). Prochaine étape : Sprint 2 (Validator).
 
 ### Déploiements
 
 - Projet Vercel `erechnung` (scope perso `sabriomar2021-gmailcoms-projects`), région fonctions `fra1` (`vercel.json`).
 - Production : https://erechnung-three.vercel.app — ⚠️ encore le build du 1ᵉʳ déploiement (indexation autorisée). Le redéploiement prod avec indexation bloquée attend l'accord d'Omar.
-- Dernière preview (protégée par Vercel Auth) : https://erechnung-dqrg19uxu-sabriomar2021-gmailcoms-projects.vercel.app — maquettes sur `/design-preview/a` et `/design-preview/b`.
+- Dernière preview (protégée par Vercel Auth) : voir le dernier `vercel deploy` (redesign B).
 - GitHub : pas encore de dépôt distant (`gh` absent) → CI GitHub Actions écrite mais jamais exécutée.
 - Neon : pas encore intégré (nécessaire au Sprint 4 seulement).
 
@@ -36,10 +36,25 @@ Statut : **audit + 2 directions livrés, en attente du choix d'Omar (A ou B)**.
 - [x] Socle mouvement : `src/lib/motion.ts` + `src/components/motion/*` (hero PDF→XML→tampon, blur-in, reveal, spotlight, marquee, compteurs, header au scroll, bascule de thème, compte à rebours 1.1.2027).
 - [x] Maquettes `/design-preview/a` et `/b` (clair + sombre), captures `docs/screenshots/proposals/`.
 
+**Refonte design — étape 2 (direction B)**
+
+- [x] Tokens OKLCH clair/sombre + test de contraste AA automatique (31 paires), Inter (opsz) + JetBrains Mono.
+- [x] Thème clair/sombre sans flash, mémorisé ; la facture reste claire en sombre.
+- [x] Composants : boutons (press + reflet), Paper, Chip, Eyebrow, Skeleton, accordéon ARIA (FLIP), toasts sonner, header au scroll, menu mobile plein écran (Escape, focus), footer, barre de progression de lecture.
+- [x] Home refaite (hero animé, marquee, bento avec mini-démos, compte à rebours, calendrier légal, 3 étapes, FAQ, CTA aurora) ; Validator/Generator marqués « In Kürze » (honnêteté).
+- [x] Viewer refait : zone de dépôt « marching ants » + aimantation, skeleton + barre de progression, morphing vers la facture-papier, panneau latéral avec montant animé, barre d'actions flottante sur mobile, partage natif / toast.
+- [x] Pages légales éditoriales, 404 animée « Diese Rechnung existiert nicht ».
+- [x] `/design-system` interne. Maquettes A/B supprimées (captures conservées).
+- [x] Captures après : `docs/screenshots/after/` ; Lighthouse mobile : home 94 (médiane), viewer 93, impressum 95, a11y 100 partout, CLS 0 (`docs/lighthouse/README.md`).
+- [x] Tests : 224 unitaires, 18 E2E.
+- Non fait (pas de page concernée encore) : pages codes d'erreur (Shiki, diff), guides (TOC collante), générateur — à construire directement dans ce design aux Sprints 2, 3 et 5. View Transitions API non utilisée (encore expérimentale dans Next 16.4).
+
 ### Problèmes rencontrés
 
 - Routage : boucle 307 en `next start` avec le proxy next-intl (bug Next 16 vercel/next.js#95528) → **proxy supprimé**, réécritures/redirections statiques générées depuis `routing.pathnames` (`src/i18n/url-rules.ts`). Bonus : pages servies sans middleware.
 - `dynamicParams` interdit avec `cacheComponents` → locale toujours validée dans `src/i18n/request.ts`.
+- `/design-system` prerendu en 404 : next-intl appelait `notFound()` faute de paramètre `[locale]` → retombe sur `de` si absent.
+- `eslint-config-next` exige ESLint 9 ; le test de contraste lisait d'abord la ligne `@custom-variant` (corrigé + test de non-régression).
 - Fixture officielle KoSIT 01.21a : USt-IdNr. différente entre UBL et CII (donnée source, pas un bug).
 
 ### TODO: vérifier
@@ -51,6 +66,5 @@ Statut : **audit + 2 directions livrés, en attente du choix d'Omar (A ou B)**.
 
 ### Prochaine étape
 
-1. Omar choisit la direction A ou B (ou un mix).
-2. Design system complet (tokens, composants, page `/design-system`), puis refonte page par page avec captures avant/après + Lighthouse.
-3. Puis Sprint 2 (Validator) sur le nouveau design.
+1. Omar : accord pour redéployer la production (indexation bloquée) + données Impressum.
+2. Sprint 2 — Validator (pipeline de règles KoSIT → SEF, worker Saxon-JS, rapport animé) dans le design system.

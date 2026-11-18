@@ -8,7 +8,7 @@ Lire `PROGRESS.md` au début de chaque session.
 
 ## Statut
 
-Sprint 1 (Viewer) terminé. Refonte design en cours : audit + 2 directions livrés, en attente du choix. Voir `PROGRESS.md`.
+Sprint 1 (Viewer) en ligne en preview. Refonte design « Papier & Siegel » appliquée (home, viewer, légal, 404, header/footer/menu). Prochaine étape : Sprint 2 (Validator). Voir `PROGRESS.md`.
 
 ## Stack (versions vérifiées le 2026-11-18 avec `npm view`, épinglées en exact)
 
@@ -71,11 +71,15 @@ npm 11 bloque les scripts d'install non approuvés : `esbuild` approuvé (`npm i
 
 ## Design & mouvement (règles pour toutes les pages)
 
-- Direction : voir `docs/design-direction.md` (choix en attente). Aucune valeur de mouvement en dur : `src/lib/motion.ts`.
-- `motion` via `MotionProvider` (`LazyMotion` + `domAnimation`, `strict` → utiliser `m.*`, jamais `motion.*`), `reducedMotion="user"`.
-- Animer seulement `transform`/`opacity` (`filter: blur` réservé à l'entrée des titres). Boucles en pause hors écran (`useInView`).
-- Pas de GSAP (licence propriétaire). Pas de setState synchrone dans un effet (règle lint React Compiler).
-- Captures : `node scripts/screenshots.mjs docs/screenshots/<dir>` (serveur prod sur :3100).
+- Direction retenue : **B « Papier & Siegel »** (`docs/design-direction.md`). Référence vivante : `/design-system` (interne, noindex).
+- Tokens : `src/app/globals.css` (OKLCH, clair `:root` / sombre `[data-theme="dark"]`, échelle fluide `text-display|h1|h2|h3|lead`, utilitaires `paper`, `glass`, `bg-dots`, `aurora`, `grain`, `press`, `sheen`, `link-underline`). Contraste AA vérifié par `src/styles/contrast.test.ts` : toute nouvelle couleur de texte doit y être ajoutée.
+- Composants : `components/ui/button` (variants), `components/ds/*` (Eyebrow, SectionHeader, Paper, Chip, Skeleton, Container, Accordion, Toaster), `components/motion/*`. Ne pas réintroduire de cartes shadcn génériques.
+- Thème : `ThemeScript` (avant peinture, pas de flash) + `ThemeProvider` ; choix mémorisé en localStorage (`theme`). Une facture reste toujours claire (`data-theme="light"` sur l'élément).
+- Mouvement : valeurs uniquement dans `src/lib/motion.ts` (miroir CSS `--ease-out-expo` etc.). `MotionProvider` charge `domMax` en asynchrone ; utiliser `m.*` (LazyMotion strict). `reducedMotion="user"`.
+- Animer seulement `transform`/`opacity` (`filter: blur` réservé à l'entrée des titres ; `pathLength` SVG toléré pour les jauges). Boucles en pause hors écran. Les reveals dans une liste : `RevealItem as="li"`.
+- Lenis : chargé après idle, uniquement souris/trackpad, jamais avec reduced motion. Pas de GSAP (licence propriétaire).
+- Routes internes hors `[locale]` : `request.ts` retombe sur `de` (sinon 404 au prerender) ; les ajouter à `internalRoots` dans `url-rules.ts`.
+- Captures : `node scripts/screenshots.mjs docs/screenshots/<dir>` (serveur prod :3100, clair 390/1440 + sombre 1440). Lighthouse : voir `docs/lighthouse/README.md` (Chrome de Playwright via `CHROME_PATH`).
 
 ## Conventions
 
