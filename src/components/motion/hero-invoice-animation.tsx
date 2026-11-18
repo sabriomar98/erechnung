@@ -49,7 +49,16 @@ const FIRST_FIELD_MS = 900;
 const HOLD_MS = 2200;
 const STAMP_STEP = FIELDS.length + 1;
 
-export function HeroInvoiceAnimation({ stampLabel = "EN 16931 konform" }: { stampLabel?: string }) {
+export function HeroInvoiceAnimation({
+  stampLabel = "EN 16931 konform",
+  title = "Rechnung",
+  fieldLabels,
+}: {
+  stampLabel?: string;
+  title?: string;
+  /** Localized labels for the five fields, in order. */
+  fieldLabels?: string[];
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
   const reduce = useReducedMotion();
@@ -94,7 +103,7 @@ export function HeroInvoiceAnimation({ stampLabel = "EN 16931 konform" }: { stam
       >
         <div className="mb-[6%] flex items-center justify-between">
           <span className="font-semibold tracking-tight" style={{ fontSize: "1.35em" }}>
-            Rechnung
+            {title}
           </span>
           <span
             className="h-[0.6em] w-[22%] rounded-full"
@@ -119,7 +128,7 @@ export function HeroInvoiceAnimation({ stampLabel = "EN 16931 konform" }: { stam
                   animate={{ opacity: lit ? 1 : 0, scale: lit ? 1 : 0.97 }}
                   transition={spring.gentle}
                 />
-                <span className="relative opacity-70">{f.label}</span>
+                <span className="relative opacity-70">{fieldLabels?.[i] ?? f.label}</span>
                 <span className="relative font-medium tabular-nums">{f.value}</span>
                 <m.span
                   className="absolute -top-[0.9em] -right-[0.4em] rounded px-[0.35em] font-mono text-[0.75em]"

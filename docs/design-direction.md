@@ -1,4 +1,8 @@
-# Directions artistiques — propositions (à choisir)
+# Direction artistique
+
+> **Choix d'Omar (18/11/2026) : Direction B « Papier & Siegel ».** Elle devient le design system du site (tokens dans `src/app/globals.css`). La section A reste pour mémoire.
+
+## Propositions initiales
 
 Maquettes codées : `/design-preview/a` et `/design-preview/b` (noindex, layout racine séparé, bascule clair/sombre en haut à droite).
 Captures : `docs/screenshots/proposals/{a,b}-{light,dark}-{390,1440}.png`.

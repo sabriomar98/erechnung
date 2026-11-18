@@ -10,7 +10,12 @@
     "switchTo": "Deutsch",
     "nav": {
       "viewer": "E-invoice viewer",
-      "menu": "Menu"
+      "menu": "Menu",
+      "main": "Main navigation",
+      "deadlines": "2027 obligation",
+      "faq": "FAQ",
+      "cta": "Open file",
+      "close": "Close menu"
     },
     "footer": {
       "tools": "Tools",
@@ -22,35 +27,99 @@
       "operator": "A service by Toumaï Digital Solutions"
     },
     "notFound": {
-      "title": "Page not found",
-      "text": "This page does not exist (anymore).",
-      "back": "Back to home"
+      "title": "This invoice does not exist.",
+      "text": "The page could not be found – it may have moved or the link is incomplete.",
+      "back": "Back to home",
+      "viewer": "Open an e-invoice",
+      "stamp": "Not found",
+      "invoice": "Invoice",
+      "amount": "Amount"
+    },
+    "theme": {
+      "toLight": "Switch to light theme",
+      "toDark": "Switch to dark theme"
     }
   },
   "home": {
     "metaTitle": "Open German e-invoices for free – XRechnung and ZUGFeRD",
     "metaDescription": "Open XRechnung and ZUGFeRD files for free and display them as a readable invoice. No sign-up, no upload: your file stays in your browser.",
-    "heroTitle": "Received an e-invoice? See what's inside.",
-    "heroText": "Open XRechnung and ZUGFeRD files in seconds as a clear, readable invoice. Free, no account – and your file never reaches our server.",
-    "heroCta": "Open an e-invoice now",
-    "featuresTitle": "Why E-Rechnungslupe?",
-    "features": {
-      "privateTitle": "Stays with you",
-      "privateText": "Your file is processed only in your browser. No upload, no storage.",
-      "clearTitle": "Easy to read",
-      "clearText": "Seller, buyer, line items, taxes and bank details – laid out like a normal invoice.",
-      "freeTitle": "Free, no account",
-      "freeText": "Drop your file, done. Save as PDF or print."
+    "badge": "Mandatory from 1 January 2027 – get ready now",
+    "heroTitle": "Every e‑invoice. Instantly readable.",
+    "heroText": "Open XRechnung and ZUGFeRD files in seconds as a clear, printable invoice. Free, no account – and your file never reaches our server.",
+    "heroCta": "Open an e-invoice",
+    "heroSecondary": "See an example",
+    "stamp": "EN 16931 detected",
+    "proofs": {
+      "browser": "100% in your browser",
+      "norm": "EN 16931",
+      "xr": "XRechnung 3.x",
+      "zf": "ZUGFeRD 2.x"
     },
-    "timelineTitle": "What applies when? (as of 18 Nov 2026)",
+    "formatsLabel": "Supported formats",
+    "tools": {
+      "eyebrow": "Tools",
+      "title": "Read today. Validate and create coming soon.",
+      "soon": "Coming soon",
+      "open": "Open viewer",
+      "viewerTitle": "Viewer",
+      "viewerText": "XML becomes a readable invoice: seller, line items, taxes, bank details. Save as PDF or print.",
+      "validatorTitle": "Validator",
+      "validatorText": "Checks against the official KoSIT and EN 16931 rules – with a plain explanation of every error.",
+      "validatorProof": "test cases of the official XRechnung test suite with results identical to the KoSIT validator",
+      "generatorTitle": "Generator",
+      "generatorText": "Fill in a form, get an XRechnung or ZUGFeRD file – validated automatically before download.",
+      "privacyUnit": "bytes",
+      "privacyText": "are uploaded. Your invoice is processed only in your browser.",
+      "countdownTitle": "Until the issuing obligation",
+      "countdownNote": "1 Jan 2027 for businesses with more than €800,000 turnover in the previous year.",
+      "days": "days",
+      "hours": "hrs",
+      "minutes": "min"
+    },
+    "timelineEyebrow": "Legal situation",
+    "timelineTitle": "What applies when?",
+    "timelineStand": "As of 18 Nov 2026",
     "timeline": {
-      "y2025": "Since 1 January 2025: all businesses in Germany must be able to receive e-invoices from other businesses.",
-      "y2027": "From 1 January 2027: businesses with more than €800,000 turnover in the previous year must issue e-invoices. Paper or PDF is no longer enough.",
-      "y2028": "From 1 January 2028: the obligation to issue applies to all businesses in B2B trade.",
+      "y2025Date": "since 1 Jan 2025",
+      "y2025": "All businesses in Germany must be able to receive e-invoices from other businesses.",
+      "y2027Date": "from 1 Jan 2027",
+      "y2027": "Businesses with more than €800,000 turnover in the previous year must issue e-invoices. Paper or PDF is no longer enough.",
+      "y2028Date": "from 1 Jan 2028",
+      "y2028": "The obligation to issue applies to all businesses in B2B trade.",
       "exceptions": "Exemptions from issuing include small businesses (§ 19 UStG), small-amount invoices up to €250 gross and travel tickets. Small businesses must still be able to receive."
     },
-    "formatsTitle": "Which formats exist?",
-    "formatsText": "Formats complying with the European standard EN 16931 are accepted – in Germany mainly XRechnung (plain XML file) and ZUGFeRD (PDF with an embedded XML file, version 2.0.1 or later, except the MINIMUM and BASIC-WL profiles)."
+    "stepsEyebrow": "How it works",
+    "stepsTitle": "Three steps to a readable invoice.",
+    "steps": {
+      "s1Title": "Drop your file",
+      "s1": "Drag an XML or PDF into the box. Nothing is uploaded.",
+      "s2Title": "Format detected",
+      "s2": "XRechnung (UBL or CII) or ZUGFeRD – including the profile, automatically.",
+      "s3Title": "Read, save, print",
+      "s3": "The invoice appears clearly laid out. Save as PDF or print right away."
+    },
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Briefly explained.",
+    "faq": {
+      "q1": "When do I have to issue e-invoices?",
+      "a1": "Businesses with more than €800,000 turnover in the previous year from 1 January 2027, all other businesses in B2B trade from 1 January 2028. All businesses have had to be able to receive them since 1 January 2025.",
+      "q2": "Is a PDF an e-invoice?",
+      "a2": "No. An e-invoice contains structured data according to EN 16931 (XML). A plain PDF is an “other invoice”. ZUGFeRD is a PDF with an embedded XML file and counts as an e-invoice – except for the MINIMUM and BASIC-WL profiles.",
+      "q3": "Do small businesses have to receive e-invoices?",
+      "a3": "Yes. Small businesses (§ 19 UStG) are exempt from issuing but must be able to receive e-invoices. An email inbox and a viewer like this one are enough.",
+      "q4": "Are my files uploaded?",
+      "a4": "No. The file is processed only in your browser and never sent to our server."
+    },
+    "ctaTitle": "Your next e‑invoice is just one click away.",
+    "ctaButton": "Open for free now",
+    "anim": {
+      "title": "Invoice",
+      "f1": "Invoice no.",
+      "f2": "Date",
+      "f3": "Leitweg-ID",
+      "f4": "VAT",
+      "f5": "Total gross"
+    }
   },
   "viewer": {
     "metaTitle": "Free e-invoice viewer – open XRechnung & ZUGFeRD",
@@ -86,10 +155,11 @@
       "openOther": "Open another file",
       "print": "Print",
       "pdf": "Save as PDF",
-      "copyLink": "Copy link to viewer",
+      "copyLink": "Share link",
       "copied": "Link copied",
       "validateHint": "This view does not check the file for errors. Validation against the official rules (KoSIT) is coming soon.",
-      "pdfFooter": "Readable rendering of an e-invoice, created with E-Rechnungslupe. The XML data of the original file is authoritative."
+      "pdfFooter": "Readable rendering of an e-invoice, created with E-Rechnungslupe. The XML data of the original file is authoritative.",
+      "pdfDone": "PDF saved"
     },
     "invoice": {
       "invoice": "Invoice",
@@ -175,10 +245,12 @@
       "q4": "Is the displayed invoice legally binding?",
       "a4": "The structured XML data of the e-invoice is authoritative. The view is a reading aid. Please keep the original file for archiving (GoBD)."
     },
-    "breadcrumbHome": "Home"
+    "breadcrumbHome": "Home",
+    "eyebrow": "Free tool"
   },
   "legal": {
     "standDate": "As of 18 Nov 2026",
-    "placeholderNotice": "Placeholder – will be completed before go-live."
+    "placeholderNotice": "Placeholder – will be completed before go-live.",
+    "eyebrow": "Legal"
   }
 }

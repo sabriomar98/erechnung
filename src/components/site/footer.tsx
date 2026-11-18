@@ -1,60 +1,73 @@
 import { getTranslations } from "next-intl/server";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { BMF_EINVOICE_URL } from "@/config/site";
+import { LogoMark } from "./logo";
 
 export async function SiteFooter() {
   const t = await getTranslations("common");
+  const legal = [
+    ["/impressum", "imprint"],
+    ["/datenschutz", "privacy"],
+    ["/nutzungsbedingungen", "terms"],
+    ["/lizenzen", "licenses"],
+  ] as const;
   return (
-    <footer className="no-print bg-card mt-16 border-t text-sm">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
-        <div className="space-y-2">
-          <p className="font-semibold">{t("siteName")}</p>
-          <p className="text-muted-foreground">{t("tagline")}</p>
-          <p className="text-muted-foreground">{t("footer.operator")}</p>
+    <footer className="no-print border-line relative mt-24 border-t">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="max-w-sm">
+          <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
+            <LogoMark className="text-primary size-8" />
+            {t("siteName")}
+          </Link>
+          <p className="text-muted-foreground mt-4 leading-relaxed">{t("tagline")}</p>
+          <p className="bg-success-soft text-success mt-5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium">
+            <ShieldCheck className="size-4" strokeWidth={1.6} aria-hidden="true" />
+            {t("privacy")}
+          </p>
         </div>
         <div>
-          <p className="mb-2 font-semibold">{t("footer.tools")}</p>
-          <ul className="space-y-1.5">
+          <p className="text-brass text-xs font-semibold tracking-[0.12em] uppercase">
+            {t("footer.tools")}
+          </p>
+          <ul className="mt-4 space-y-2.5">
             <li>
-              <Link href="/e-rechnung-viewer" className="hover:underline">
+              <Link href="/e-rechnung-viewer" className="link-underline">
                 {t("nav.viewer")}
               </Link>
             </li>
           </ul>
         </div>
         <div>
-          <p className="mb-2 font-semibold">{t("footer.legal")}</p>
-          <ul className="space-y-1.5">
-            <li>
-              <Link href="/impressum" className="hover:underline">
-                {t("footer.imprint")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/datenschutz" className="hover:underline">
-                {t("footer.privacy")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/nutzungsbedingungen" className="hover:underline">
-                {t("footer.terms")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/lizenzen" className="hover:underline">
-                {t("footer.licenses")}
-              </Link>
-            </li>
+          <p className="text-brass text-xs font-semibold tracking-[0.12em] uppercase">
+            {t("footer.legal")}
+          </p>
+          <ul className="mt-4 space-y-2.5">
+            {legal.map(([href, key]) => (
+              <li key={href}>
+                <Link href={href} className="link-underline">
+                  {t(`footer.${key}`)}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
-      <div className="border-t">
-        <p className="text-muted-foreground mx-auto max-w-6xl px-4 py-4">
-          <strong className="text-foreground font-medium">{t("disclaimer")}</strong>{" "}
-          <a href={BMF_EINVOICE_URL} className="underline" rel="noopener" target="_blank">
-            {t("officialSources")}
+      <div className="border-line border-t">
+        <div className="text-muted-foreground mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>
+            <strong className="text-foreground font-semibold">{t("disclaimer")}</strong>{" "}
+            {t("footer.operator")}
+          </p>
+          <a
+            href={BMF_EINVOICE_URL}
+            target="_blank"
+            rel="noopener"
+            className="link-underline inline-flex items-center gap-1"
+          >
+            {t("officialSources")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
-        </p>
+        </div>
       </div>
     </footer>
   );

@@ -1,11 +1,31 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, Eye, Gift, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  FileCheck2,
+  FileCode2,
+  FilePlus2,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { cn } from "cn";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { pageMetadata, absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
-import { SITE_NAME, SITE_URL, BMF_EINVOICE_URL } from "@/config/site";
+import { BMF_EINVOICE_URL, SITE_NAME, SITE_URL } from "@/config/site";
+import { buttonVariants } from "@/components/ui/button";
+import { Accordion } from "@/components/ds/accordion";
+import { Chip, Container, Eyebrow, SectionHeader } from "@/components/ds/primitives";
+import { AnimatedNumber } from "@/components/motion/animated-number";
+import { BlurInText } from "@/components/motion/blur-in-text";
+import { Countdown } from "@/components/motion/countdown";
+import { HeroInvoiceAnimation } from "@/components/motion/hero-invoice-animation";
+import { Marquee } from "@/components/motion/marquee";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
+import { Spotlight } from "@/components/motion/spotlight";
+import { ValidatorMini, ViewerMini } from "@/components/home/bento-minis";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = (await params).locale as Locale;
@@ -18,16 +38,23 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   });
 }
 
+const FORMATS = [
+  "XRechnung 3.0 · UBL",
+  "XRechnung 3.0 · CII",
+  "ZUGFeRD 2.x",
+  "Factur-X",
+  "EN 16931",
+  "Peppol BIS 3.0",
+  "KoSIT",
+  "PDF/A-3",
+];
+const FAQ = ["1", "2", "3", "4"] as const;
+const card = "paper spotlight h-full rounded-xl p-7";
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "home" });
   const tc = await getTranslations({ locale, namespace: "common" });
-
-  const features = [
-    { icon: ShieldCheck, title: t("features.privateTitle"), text: t("features.privateText") },
-    { icon: Eye, title: t("features.clearTitle"), text: t("features.clearText") },
-    { icon: Gift, title: t("features.freeTitle"), text: t("features.freeText") },
-  ];
 
   return (
     <>
@@ -46,60 +73,227 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             url: absoluteUrl(locale, "/"),
             inLanguage: locale,
           },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQ.map((n) => ({
+              "@type": "Question",
+              name: t(`faq.q${n}`),
+              acceptedAnswer: { "@type": "Answer", text: t(`faq.a${n}`) },
+            })),
+          },
         ]}
       />
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-          <h1 className="max-w-3xl text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
-            {t("heroTitle")}
-          </h1>
-          <p className="text-primary-foreground/85 mt-5 max-w-2xl text-lg">{t("heroText")}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+
+      {/* HERO */}
+      <section className="relative -mt-16 overflow-hidden pt-16">
+        <div className="bg-dots pointer-events-none absolute inset-0" />
+        <div className="aurora pointer-events-none absolute -top-40 left-1/2 h-[560px] w-[min(1100px,140vw)] -translate-x-1/2" />
+        <div className="grain pointer-events-none absolute inset-0" />
+        <Container className="relative pt-14 pb-20 text-center sm:pt-24 lg:pb-24">
+          <Chip className="mx-auto">
+            <Sparkles className="text-brass size-3.5" strokeWidth={1.6} aria-hidden="true" />
+            {t("badge")}
+          </Chip>
+          <BlurInText
+            text={t("heroTitle")}
+            className="text-display mx-auto mt-6 max-w-4xl font-semibold text-balance"
+          />
+          <p className="text-lead text-muted-foreground mx-auto mt-6 max-w-2xl">{t("heroText")}</p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/e-rechnung-viewer" className={buttonVariants({ size: "lg" })}>
+              {t("heroCta")} <ArrowRight aria-hidden="true" />
+            </Link>
             <Link
               href="/e-rechnung-viewer"
-              className="text-primary inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 font-semibold hover:bg-white/90"
+              className={buttonVariants({ size: "lg", variant: "outline" })}
             >
-              {t("heroCta")} <ArrowRight className="size-4" aria-hidden="true" />
+              {t("heroSecondary")}
             </Link>
-            <p className="text-primary-foreground/85 flex items-center gap-2 text-sm">
-              <ShieldCheck className="size-4" aria-hidden="true" /> {tc("privacy")}
-            </p>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="text-2xl font-bold">{t("featuresTitle")}</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-          {features.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="bg-card rounded-xl border p-5">
-              <Icon className="text-success size-6" aria-hidden="true" />
-              <h3 className="mt-3 font-semibold">{title}</h3>
-              <p className="text-muted-foreground mt-1">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-6 md:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-bold">{t("timelineTitle")}</h2>
-          <ol className="border-primary/30 mt-5 space-y-4 border-l-2 pl-5">
-            {(["y2025", "y2027", "y2028"] as const).map((k) => (
-              <li key={k}>{t(`timeline.${k}`)}</li>
+          <ul className="text-muted-foreground mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {(["browser", "norm", "xr", "zf"] as const).map((k) => (
+              <li key={k} className="flex items-center gap-1.5">
+                <ShieldCheck className="text-success size-4" strokeWidth={1.6} aria-hidden="true" />
+                {t(`proofs.${k}`)}
+              </li>
             ))}
-          </ol>
-          <p className="text-muted-foreground mt-4 text-sm">{t("timeline.exceptions")}</p>
-          <p className="mt-2 text-sm">
-            <a href={BMF_EINVOICE_URL} target="_blank" rel="noopener" className="underline">
-              {tc("officialSources")}
-            </a>
-          </p>
-        </div>
-        <div>
-          <h2 className="text-2xl font-bold">{t("formatsTitle")}</h2>
-          <p className="mt-5">{t("formatsText")}</p>
-        </div>
+          </ul>
+          <div className="mx-auto mt-14 w-full max-w-[720px] [&_.hero-anim]:max-w-[720px]">
+            <HeroInvoiceAnimation
+              stampLabel={t("stamp")}
+              title={t("anim.title")}
+              fieldLabels={(["f1", "f2", "f3", "f4", "f5"] as const).map((k) => t(`anim.${k}`))}
+            />
+          </div>
+        </Container>
+      </section>
+
+      {/* FORMATS */}
+      <section aria-label={t("formatsLabel")} className="border-line border-y py-5">
+        <Marquee
+          items={FORMATS.map((f) => (
+            <span key={f} className="text-muted-foreground text-sm font-medium">
+              {f}
+            </span>
+          ))}
+        />
+      </section>
+
+      {/* TOOLS BENTO */}
+      <Container className="py-24">
+        <Reveal>
+          <RevealItem>
+            <SectionHeader eyebrow={t("tools.eyebrow")} title={t("tools.title")} />
+          </RevealItem>
+          <div className="mt-12 grid gap-4 md:grid-cols-6">
+            <RevealItem className="md:col-span-4">
+              <Spotlight className={card}>
+                <FileCode2 className="text-primary size-6" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="text-h3 mt-5 font-semibold">{t("tools.viewerTitle")}</h3>
+                <p className="text-muted-foreground mt-2 max-w-md">{t("tools.viewerText")}</p>
+                <ViewerMini />
+                <Link
+                  href="/e-rechnung-viewer"
+                  className={cn(buttonVariants({ variant: "link" }), "mt-7")}
+                >
+                  {t("tools.open")} <ArrowRight aria-hidden="true" />
+                </Link>
+              </Spotlight>
+            </RevealItem>
+            <RevealItem className="md:col-span-2">
+              <Spotlight className={card}>
+                <div className="flex items-start justify-between">
+                  <FileCheck2
+                    className="text-success size-6"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <Chip>{t("tools.soon")}</Chip>
+                </div>
+                <h3 className="text-h3 mt-5 font-semibold">{t("tools.validatorTitle")}</h3>
+                <p className="text-muted-foreground mt-2">{t("tools.validatorText")}</p>
+                <ValidatorMini label={t("tools.validatorProof")} />
+              </Spotlight>
+            </RevealItem>
+            <RevealItem className="md:col-span-2">
+              <Spotlight className={card}>
+                <div className="flex items-start justify-between">
+                  <FilePlus2 className="text-brass size-6" strokeWidth={1.5} aria-hidden="true" />
+                  <Chip>{t("tools.soon")}</Chip>
+                </div>
+                <h3 className="text-h3 mt-5 font-semibold">{t("tools.generatorTitle")}</h3>
+                <p className="text-muted-foreground mt-2">{t("tools.generatorText")}</p>
+              </Spotlight>
+            </RevealItem>
+            <RevealItem className="md:col-span-2">
+              <Spotlight className={card}>
+                <Lock className="text-primary size-6" strokeWidth={1.5} aria-hidden="true" />
+                <p className="mt-5 text-4xl font-semibold tracking-tight">
+                  <AnimatedNumber value={0} /> {t("tools.privacyUnit")}
+                </p>
+                <p className="text-muted-foreground mt-2">{t("tools.privacyText")}</p>
+              </Spotlight>
+            </RevealItem>
+            <RevealItem className="md:col-span-2">
+              <Spotlight className={card}>
+                <Eyebrow>{t("tools.countdownTitle")}</Eyebrow>
+                <div className="mt-5">
+                  <Countdown
+                    labels={{
+                      days: t("tools.days"),
+                      hours: t("tools.hours"),
+                      minutes: t("tools.minutes"),
+                    }}
+                  />
+                </div>
+                <p className="text-muted-foreground mt-4 text-xs">{t("tools.countdownNote")}</p>
+              </Spotlight>
+            </RevealItem>
+          </div>
+        </Reveal>
+      </Container>
+
+      {/* LEGAL TIMELINE */}
+      <section id="pflicht" className="border-line scroll-mt-24 border-t">
+        <Container className="py-24">
+          <Reveal>
+            <RevealItem>
+              <SectionHeader eyebrow={t("timelineEyebrow")} title={t("timelineTitle")} />
+              <p className="text-muted-foreground mt-3 text-sm">{t("timelineStand")}</p>
+            </RevealItem>
+            <ol className="mt-12 grid gap-4 md:grid-cols-3">
+              {(["y2025", "y2027", "y2028"] as const).map((k, i) => (
+                <RevealItem key={k}>
+                  <li
+                    className={cn("paper h-full rounded-xl p-7", i === 1 && "ring-brass/60 ring-2")}
+                  >
+                    <p className="text-brass font-mono text-sm font-medium">
+                      {t(`timeline.${k}Date`)}
+                    </p>
+                    <p className="mt-3 leading-relaxed">{t(`timeline.${k}`)}</p>
+                  </li>
+                </RevealItem>
+              ))}
+            </ol>
+            <RevealItem>
+              <p className="text-muted-foreground mt-8 max-w-3xl text-sm leading-relaxed">
+                {t("timeline.exceptions")}{" "}
+                <a
+                  href={BMF_EINVOICE_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="link-underline text-primary"
+                >
+                  {tc("officialSources")}
+                </a>
+              </p>
+            </RevealItem>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="border-line border-t">
+        <Container className="py-24">
+          <Reveal>
+            <RevealItem>
+              <SectionHeader eyebrow={t("stepsEyebrow")} title={t("stepsTitle")} />
+            </RevealItem>
+            <ol className="mt-12 grid gap-10 md:grid-cols-3">
+              {(["1", "2", "3"] as const).map((n) => (
+                <RevealItem key={n}>
+                  <li>
+                    <span className="bg-brass-soft text-brass inline-flex size-11 items-center justify-center rounded-full text-lg font-semibold">
+                      {n}
+                    </span>
+                    <h3 className="text-h3 mt-4 font-semibold">{t(`steps.s${n}Title`)}</h3>
+                    <p className="text-muted-foreground mt-2 leading-relaxed">{t(`steps.s${n}`)}</p>
+                  </li>
+                </RevealItem>
+              ))}
+            </ol>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="border-line scroll-mt-24 border-t">
+        <Container className="grid gap-10 py-24 lg:grid-cols-[1fr_1.4fr]">
+          <SectionHeader eyebrow={t("faqEyebrow")} title={t("faqTitle")} />
+          <Accordion items={FAQ.map((n) => ({ q: t(`faq.q${n}`), a: t(`faq.a${n}`) }))} />
+        </Container>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="border-line relative overflow-hidden border-t">
+        <div className="aurora pointer-events-none absolute -bottom-40 left-1/2 h-[480px] w-[min(1000px,140vw)] -translate-x-1/2" />
+        <Container className="relative py-28 text-center">
+          <h2 className="text-h1 mx-auto max-w-3xl font-semibold text-balance">{t("ctaTitle")}</h2>
+          <Link href="/e-rechnung-viewer" className={cn(buttonVariants({ size: "lg" }), "mt-10")}>
+            {t("ctaButton")} <ArrowRight aria-hidden="true" />
+          </Link>
+        </Container>
       </section>
     </>
   );

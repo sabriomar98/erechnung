@@ -2,8 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
-import { Link, usePathname } from "@/i18n/navigation";
 import { Languages } from "lucide-react";
+import { Link, usePathname } from "@/i18n/navigation";
 
 export function LanguageSwitch() {
   const t = useTranslations("common");
@@ -13,13 +13,13 @@ export function LanguageSwitch() {
   const target = locale === "de" ? "en" : "de";
   return (
     <Link
-      // pathname is the internal (German) route key; params cover dynamic segments.
+      // pathname is the internal route key; params cover dynamic segments.
       href={{ pathname, params } as never}
       locale={target}
       hrefLang={target}
-      className="hover:bg-muted inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium"
+      className="press hover:bg-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium"
     >
-      <Languages className="size-4" aria-hidden="true" />
+      <Languages className="size-4" strokeWidth={1.6} aria-hidden="true" />
       <span>
         <span className="sr-only">{t("language")}: </span>
         {t("switchTo")}

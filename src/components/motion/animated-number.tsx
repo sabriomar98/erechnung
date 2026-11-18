@@ -4,29 +4,42 @@ import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { duration, ease } from "@/lib/motion";
 
-/** Counts up to `value` once when it enters the viewport. Writes text directly (no re-renders). */
-export function AnimatedNumber({ value, className }: { value: number; className?: string }) {
+/**
+ * Counts up to `value` once when visible. Writes text directly (no re-renders).
+ * The final formatted value is server/first-rendered: correct for no-JS, crawlers, readers.
+ */
+export function AnimatedNumber({
+  value,
+  className,
+  format = (n) => String(Math.round(n)),
+}: {
+  value: number;
+  className?: string;
+  format?: (n: number) => string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
+  const formatRef = useRef(format);
   useEffect(() => {
-    if (!inView || !ref.current) return;
-    if (reduce) {
-      ref.current.textContent = String(value);
-      return;
-    }
+    formatRef.current = format;
+  });
+
+  useEffect(() => {
     const node = ref.current;
+    if (!inView || !node || reduce) return;
     const controls = animate(0, value, {
       duration: duration.story * 1.5,
       ease: ease.outExpo,
-      onUpdate: (v) => (node.textContent = String(Math.round(v))),
+      onUpdate: (v) => (node.textContent = formatRef.current(v)),
+      onComplete: () => (node.textContent = formatRef.current(value)),
     });
     return () => controls.stop();
   }, [inView, reduce, value]);
-  // Final value in the HTML: correct for no-JS, crawlers and screen readers.
+
   return (
     <span ref={ref} className={`tabular-nums ${className ?? ""}`}>
-      {value}
+      {format(value)}
     </span>
   );
 }

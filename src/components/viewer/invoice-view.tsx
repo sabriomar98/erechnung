@@ -32,9 +32,7 @@ function PartyBlock({ title, p }: { title: string; p: Party }) {
   const t = useTranslations("viewer.invoice");
   return (
     <section aria-label={title} className="min-w-0">
-      <h3 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-        {title}
-      </h3>
+      <h3 className="text-brass text-xs font-semibold tracking-[0.12em] uppercase">{title}</h3>
       <div className="mt-1.5 text-sm leading-relaxed break-words">
         {p.name && <div className="font-semibold">{p.name}</div>}
         {p.tradingName && p.tradingName !== p.name && <div>{p.tradingName}</div>}
@@ -90,11 +88,15 @@ export function InvoiceView({ invoice: inv }: { invoice: Invoice }) {
   const p = inv.payment;
 
   return (
-    <article className="bg-card rounded-xl border p-4 shadow-sm sm:p-8 print:border-0 print:p-0 print:shadow-none">
+    // Always light: an invoice is a sheet of paper, also in dark mode.
+    <article
+      data-theme="light"
+      className="paper text-foreground rounded-2xl p-5 sm:p-10 print:border-0 print:p-0 print:shadow-none"
+    >
       <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-5">
         <div>
           <p className="text-muted-foreground text-sm">{typeCodeLabel(inv.typeCode, locale)}</p>
-          <h2 className="text-primary text-2xl font-bold">
+          <h2 className="text-h2 font-semibold">
             {t(inv.kind)} {inv.number}
           </h2>
         </div>

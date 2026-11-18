@@ -2,78 +2,324 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Dark variant follows the resolved theme set on <html data-theme> (see ThemeScript). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* =====================================================================
+   Design system — Direction B « Papier & Siegel »
+   Palette in OKLCH. Contrast pairs are checked by src/styles/contrast.test.ts.
+   Motion values mirror src/lib/motion.ts (keep both in sync).
+   ===================================================================== */
+
 @theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --font-heading: var(--font-inter);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-border: var(--border);
+  --color-line: var(--border);
+  --color-line-strong: var(--line-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+
+  /* Fluid type scale: text-display / text-h1 / text-h2 / text-h3 / text-lead */
+  --text-display: clamp(2.6rem, 1.4rem + 5.2vw, 5.4rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.05em;
+  --text-h1: clamp(2.2rem, 1.5rem + 3vw, 3.75rem);
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.045em;
+  --text-h2: clamp(1.85rem, 1.4rem + 1.9vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.65;
+
+  --shadow-paper: var(--shadow-paper);
+  --shadow-lift: var(--shadow-lift);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Palette: navy (trust) / white / green "gültig" / red "Fehler". All text pairs ≥ 4.5:1 (WCAG AA). */
-:root {
-  --background: oklch(0.99 0.003 250);
-  --foreground: oklch(0.23 0.04 255);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.23 0.04 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.23 0.04 255);
-  --primary: oklch(0.33 0.09 255);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0.012 250);
-  --secondary-foreground: oklch(0.28 0.06 255);
-  --muted: oklch(0.965 0.008 250);
-  --muted-foreground: oklch(0.47 0.03 255);
-  --accent: oklch(0.95 0.02 250);
-  --accent-foreground: oklch(0.28 0.06 255);
-  --destructive: oklch(0.52 0.2 27);
-  --success: oklch(0.5 0.13 150);
-  --success-foreground: oklch(0.99 0 0);
-  --warning: oklch(0.55 0.13 70);
-  --warning-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.012 250);
-  --input: oklch(0.86 0.015 250);
-  --ring: oklch(0.5 0.15 255);
-  --radius: 0.625rem;
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: oklch(0.975 0.009 85); /* paper */
+  --foreground: oklch(0.23 0.035 252); /* ink */
+  --card: oklch(0.993 0.005 85);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.995 0.004 85);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.36 0.09 252); /* Preußischblau */
+  --primary-foreground: oklch(0.98 0.008 85);
+  --secondary: oklch(0.945 0.013 85);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.95 0.011 85);
+  --muted-foreground: oklch(0.45 0.025 250);
+  --accent: oklch(0.94 0.018 85);
+  --accent-foreground: var(--foreground);
+  --brass: oklch(0.55 0.11 68); /* signature accent — text-safe on paper */
+  --brass-soft: oklch(0.82 0.11 80 / 0.24);
+  --success: oklch(0.5 0.12 150);
+  --success-soft: oklch(0.6 0.12 150 / 0.12);
+  --warning: oklch(0.55 0.13 62);
+  --warning-soft: oklch(0.72 0.14 70 / 0.16);
+  --destructive: oklch(0.52 0.18 28);
+  --destructive-soft: oklch(0.6 0.18 28 / 0.1);
+  --border: oklch(0.3 0.03 70 / 0.13);
+  --line-strong: oklch(0.3 0.03 70 / 0.24);
+  --input: oklch(0.3 0.03 70 / 0.22);
+  --ring: oklch(0.5 0.12 252);
+  --shadow-paper:
+    0 1px 1px oklch(0.4 0.04 70 / 0.07), 0 4px 10px -2px oklch(0.4 0.04 70 / 0.08),
+    0 22px 44px -18px oklch(0.3 0.05 60 / 0.26);
+  --shadow-lift:
+    0 1px 1px oklch(0.4 0.04 70 / 0.08), 0 10px 20px -6px oklch(0.4 0.04 70 / 0.12),
+    0 36px 70px -24px oklch(0.3 0.05 60 / 0.32);
+  --aurora-1: oklch(0.82 0.1 80 / 0.45);
+  --aurora-2: oklch(0.7 0.08 250 / 0.25);
+  --grain-opacity: 0.055;
+  --grain-blend: multiply;
+
+  /* Hero animation skin (--ha-*) */
+  --ha-paper: oklch(0.995 0.004 85);
+  --ha-ink: var(--foreground);
+  --ha-muted: oklch(0.3 0.03 70 / 0.1);
+  --ha-border: var(--border);
+  --ha-hl: oklch(0.82 0.11 80 / 0.3);
+  --ha-hl-border: oklch(0.6 0.12 70 / 0.45);
+  --ha-tag-bg: var(--primary);
+  --ha-tag-fg: var(--primary-foreground);
+  --ha-code-bg: oklch(0.24 0.04 252);
+  --ha-code-fg: oklch(0.9 0.01 85);
+  --ha-code-border: oklch(1 0 0 / 0.1);
+  --ha-code-dot: oklch(0.8 0.12 80 / 0.4);
+  --ha-xml-tag: oklch(0.78 0.08 245);
+  --ha-xml-attr: oklch(0.82 0.11 80);
+  --ha-xml-value: oklch(0.88 0.1 150);
+  --ha-stamp: var(--primary);
+  --ha-stamp-bg: oklch(0.97 0.03 85 / 0.95);
+  --ha-stamp-shadow: 0 8px 22px -8px oklch(0.36 0.09 252 / 0.45);
+  --ha-shadow: var(--shadow-paper);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: oklch(0.18 0.03 255); /* Nachtblau */
+  --foreground: oklch(0.95 0.012 85);
+  --card: oklch(0.225 0.032 255);
+  --popover: oklch(0.24 0.032 255);
+  --primary: oklch(0.82 0.08 245);
+  --primary-foreground: oklch(0.2 0.03 255);
+  --secondary: oklch(0.26 0.032 255);
+  --muted: oklch(0.25 0.03 255);
+  --muted-foreground: oklch(0.76 0.02 85);
+  --accent: oklch(0.27 0.035 255);
+  --brass: oklch(0.82 0.12 80);
+  --brass-soft: oklch(0.82 0.12 80 / 0.14);
+  --success: oklch(0.78 0.13 150);
+  --success-soft: oklch(0.78 0.13 150 / 0.12);
+  --warning: oklch(0.82 0.13 75);
+  --warning-soft: oklch(0.82 0.13 75 / 0.12);
+  --destructive: oklch(0.72 0.16 25);
+  --destructive-soft: oklch(0.72 0.16 25 / 0.12);
+  --border: oklch(1 0 0 / 0.1);
+  --line-strong: oklch(1 0 0 / 0.17);
+  --input: oklch(1 0 0 / 0.16);
+  --ring: oklch(0.8 0.09 245);
+  --shadow-paper: 0 1px 0 oklch(1 0 0 / 0.05) inset, 0 24px 50px -18px oklch(0 0 0 / 0.6);
+  --shadow-lift: 0 1px 0 oklch(1 0 0 / 0.06) inset, 0 36px 70px -24px oklch(0 0 0 / 0.7);
+  --aurora-1: oklch(0.55 0.1 80 / 0.22);
+  --aurora-2: oklch(0.45 0.1 250 / 0.35);
+  --grain-opacity: 0.04;
+  --grain-blend: screen;
+  --ha-paper: oklch(0.97 0.006 85);
+  --ha-ink: oklch(0.23 0.035 252);
+  --ha-code-bg: oklch(0.15 0.03 255);
+  --ha-code-border: oklch(1 0 0 / 0.14);
+  --ha-stamp: oklch(0.82 0.12 80);
+  --ha-stamp-bg: oklch(0.22 0.03 255 / 0.94);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    transition:
+      background-color 0.45s var(--ease-out-expo),
+      color 0.45s var(--ease-out-expo);
   }
   :focus-visible {
     @apply outline-ring outline-2 outline-offset-2;
+  }
+  ::selection {
+    background: var(--brass-soft);
+  }
+}
+
+/* ---------- Materials ---------- */
+@utility bg-dots {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 10%, black 35%, transparent 85%);
+}
+@utility aurora {
+  background:
+    radial-gradient(40% 50% at 25% 20%, var(--aurora-1), transparent 70%),
+    radial-gradient(35% 45% at 75% 30%, var(--aurora-2), transparent 70%);
+  filter: blur(40px);
+}
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+}
+@utility paper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-paper);
+}
+@utility glass {
+  background: color-mix(in oklch, var(--background) 72%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+
+/* ---------- Micro-interactions ---------- */
+@utility link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s var(--ease-out-expo);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+@utility press {
+  transition: transform 0.15s var(--ease-out-expo);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translateX(-120%);
+    background: linear-gradient(100deg, transparent 30%, oklch(1 0 0 / 0.32), transparent 70%);
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--brass-soft),
+    transparent 60%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Dashed "marching ants" border for the drop zone (SVG stroke offset, compositor-cheap). */
+@keyframes ants {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.ants {
+  animation: ants 0.8s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .ants {
+    animation: none;
+  }
+  .sheen::after {
+    display: none;
+  }
+  body {
+    transition: none;
   }
 }
 
@@ -81,7 +327,9 @@
   .no-print {
     display: none !important;
   }
+  html,
   body {
-    background: white;
+    background: white !important;
+    color: black !important;
   }
 }

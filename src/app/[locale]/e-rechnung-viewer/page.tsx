@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { ShieldCheck } from "lucide-react";
+import { Accordion } from "@/components/ds/accordion";
+import { Container, Eyebrow, SectionHeader } from "@/components/ds/primitives";
 import type { Locale } from "@/i18n/routing";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -31,7 +33,7 @@ export default async function ViewerPage({ params }: Props) {
   const url = absoluteUrl(locale, "/e-rechnung-viewer");
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <Container className="py-12 sm:py-16">
       <JsonLd
         data={[
           {
@@ -71,33 +73,28 @@ export default async function ViewerPage({ params }: Props) {
         ]}
       />
       <div className="no-print">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("title")}</h1>
-        <p className="text-muted-foreground mt-3 max-w-3xl text-lg">{t("intro")}</p>
-        <p className="bg-success/10 text-success mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium">
-          <ShieldCheck className="size-4" aria-hidden="true" /> {tc("privacy")}
+        <Eyebrow>{t("eyebrow")}</Eyebrow>
+        <h1 className="text-h1 mt-3 font-semibold">{t("title")}</h1>
+        <p className="text-lead text-muted-foreground mt-4 max-w-2xl">{t("intro")}</p>
+        <p className="bg-success-soft text-success mt-5 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium">
+          <ShieldCheck className="size-4" strokeWidth={1.6} aria-hidden="true" /> {tc("privacy")}
         </p>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-10">
         {/* The viewer needs its own messages on the client; everything else stays server-side. */}
         <NextIntlClientProvider messages={{ common: messages.common, viewer: messages.viewer }}>
           <Viewer />
         </NextIntlClientProvider>
       </div>
 
-      <section className="no-print mt-14" aria-labelledby="faq-h">
-        <h2 id="faq-h" className="text-2xl font-bold">
-          {t("faqTitle")}
-        </h2>
-        <div className="bg-card mt-4 divide-y rounded-xl border">
-          {FAQ.map((n) => (
-            <details key={n} className="group p-4">
-              <summary className="cursor-pointer font-medium">{t(`faq.q${n}`)}</summary>
-              <p className="text-muted-foreground mt-2">{t(`faq.a${n}`)}</p>
-            </details>
-          ))}
-        </div>
+      <section
+        className="no-print mt-24 grid gap-10 lg:grid-cols-[1fr_1.4fr]"
+        aria-labelledby="faq-h"
+      >
+        <SectionHeader title={<span id="faq-h">{t("faqTitle")}</span>} />
+        <Accordion items={FAQ.map((n) => ({ q: t(`faq.q${n}`), a: t(`faq.a${n}`) }))} />
       </section>
-    </div>
+    </Container>
   );
 }

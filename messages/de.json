@@ -10,7 +10,12 @@
     "switchTo": "English",
     "nav": {
       "viewer": "E-Rechnung Viewer",
-      "menu": "Menü"
+      "menu": "Menü",
+      "main": "Hauptnavigation",
+      "deadlines": "Pflicht 2027",
+      "faq": "FAQ",
+      "cta": "Datei öffnen",
+      "close": "Menü schließen"
     },
     "footer": {
       "tools": "Werkzeuge",
@@ -22,35 +27,99 @@
       "operator": "Ein Angebot von Toumaï Digital Solutions"
     },
     "notFound": {
-      "title": "Seite nicht gefunden",
-      "text": "Diese Seite gibt es nicht (mehr).",
-      "back": "Zur Startseite"
+      "title": "Diese Rechnung existiert nicht.",
+      "text": "Die Seite wurde nicht gefunden – vielleicht wurde sie verschoben oder der Link ist unvollständig.",
+      "back": "Zur Startseite",
+      "viewer": "E-Rechnung öffnen",
+      "stamp": "Nicht gefunden",
+      "invoice": "Rechnung",
+      "amount": "Betrag"
+    },
+    "theme": {
+      "toLight": "Helles Design aktivieren",
+      "toDark": "Dunkles Design aktivieren"
     }
   },
   "home": {
     "metaTitle": "E-Rechnung kostenlos öffnen & lesen – XRechnung und ZUGFeRD",
     "metaDescription": "XRechnung und ZUGFeRD kostenlos öffnen und als lesbare Rechnung anzeigen. Ohne Anmeldung, ohne Upload: Ihre Datei bleibt in Ihrem Browser.",
-    "heroTitle": "E-Rechnung erhalten? Hier sehen Sie, was drinsteht.",
-    "heroText": "Öffnen Sie XRechnung- und ZUGFeRD-Dateien in Sekunden als gut lesbare Rechnung. Kostenlos, ohne Anmeldung – und ohne dass Ihre Datei unseren Server erreicht.",
-    "heroCta": "E-Rechnung jetzt öffnen",
-    "featuresTitle": "Warum E-Rechnungslupe?",
-    "features": {
-      "privateTitle": "Bleibt bei Ihnen",
-      "privateText": "Die Datei wird ausschließlich in Ihrem Browser verarbeitet. Kein Upload, keine Speicherung.",
-      "clearTitle": "Klar lesbar",
-      "clearText": "Absender, Empfänger, Positionen, Steuern und Bankverbindung – übersichtlich wie eine normale Rechnung.",
-      "freeTitle": "Kostenlos, ohne Konto",
-      "freeText": "Datei hineinziehen, fertig. Als PDF speichern oder drucken."
+    "badge": "Pflicht ab 1. Januar 2027 – jetzt vorbereiten",
+    "heroTitle": "Jede E‑Rechnung. Sofort lesbar.",
+    "heroText": "Öffnen Sie XRechnung- und ZUGFeRD-Dateien in Sekunden als klare, druckbare Rechnung. Kostenlos, ohne Konto – und ohne dass Ihre Datei unseren Server erreicht.",
+    "heroCta": "E-Rechnung öffnen",
+    "heroSecondary": "Beispiel ansehen",
+    "stamp": "EN 16931 erkannt",
+    "proofs": {
+      "browser": "100 % im Browser",
+      "norm": "EN 16931",
+      "xr": "XRechnung 3.x",
+      "zf": "ZUGFeRD 2.x"
     },
-    "timelineTitle": "Was gilt wann? (Stand: 18.11.2026)",
+    "formatsLabel": "Unterstützte Formate",
+    "tools": {
+      "eyebrow": "Werkzeuge",
+      "title": "Lesen heute. Prüfen und Erstellen in Kürze.",
+      "soon": "In Kürze",
+      "open": "Viewer öffnen",
+      "viewerTitle": "Viewer",
+      "viewerText": "Aus XML wird eine lesbare Rechnung: Absender, Positionen, Steuern, Bankverbindung. Als PDF speichern oder drucken.",
+      "validatorTitle": "Validator",
+      "validatorText": "Prüfung nach den offiziellen Regeln von KoSIT und EN 16931 – mit verständlicher Erklärung jedes Fehlers.",
+      "validatorProof": "Testfälle der offiziellen XRechnung-Testsuite mit identischem Ergebnis wie der KoSIT-Validator",
+      "generatorTitle": "Generator",
+      "generatorText": "Formular ausfüllen, XRechnung oder ZUGFeRD erhalten – vor dem Download automatisch geprüft.",
+      "privacyUnit": "Bytes",
+      "privacyText": "werden hochgeladen. Ihre Rechnung wird ausschließlich in Ihrem Browser verarbeitet.",
+      "countdownTitle": "Bis zur Ausstellungspflicht",
+      "countdownNote": "1.1.2027 für Unternehmen mit mehr als 800.000 € Vorjahresumsatz.",
+      "days": "Tage",
+      "hours": "Std.",
+      "minutes": "Min."
+    },
+    "timelineEyebrow": "Rechtslage",
+    "timelineTitle": "Was gilt wann?",
+    "timelineStand": "Stand: 18.11.2026",
     "timeline": {
-      "y2025": "Seit 1. Januar 2025: Alle Unternehmen in Deutschland müssen E-Rechnungen von anderen Unternehmen empfangen können.",
-      "y2027": "Ab 1. Januar 2027: Wer im Vorjahr mehr als 800.000 € Umsatz hatte, muss E-Rechnungen ausstellen. Papier oder PDF reichen dann nicht mehr.",
-      "y2028": "Ab 1. Januar 2028: Die Pflicht zur Ausstellung gilt für alle Unternehmen im B2B-Geschäft.",
+      "y2025Date": "seit 1.1.2025",
+      "y2025": "Alle Unternehmen in Deutschland müssen E-Rechnungen von anderen Unternehmen empfangen können.",
+      "y2027Date": "ab 1.1.2027",
+      "y2027": "Wer im Vorjahr mehr als 800.000 € Umsatz hatte, muss E-Rechnungen ausstellen. Papier oder PDF reichen dann nicht mehr.",
+      "y2028Date": "ab 1.1.2028",
+      "y2028": "Die Pflicht zur Ausstellung gilt für alle Unternehmen im B2B-Geschäft.",
       "exceptions": "Ausnahmen beim Ausstellen gelten u. a. für Kleinunternehmer (§ 19 UStG), Kleinbetragsrechnungen bis 250 € brutto und Fahrausweise. Empfangen müssen auch Kleinunternehmer."
     },
-    "formatsTitle": "Welche Formate gibt es?",
-    "formatsText": "Zulässig sind Formate nach der europäischen Norm EN 16931 – in Deutschland vor allem XRechnung (reine XML-Datei) und ZUGFeRD (PDF mit eingebetteter XML-Datei, ab Version 2.0.1, außer den Profilen MINIMUM und BASIC-WL)."
+    "stepsEyebrow": "So funktioniert’s",
+    "stepsTitle": "In drei Schritten zur lesbaren Rechnung.",
+    "steps": {
+      "s1Title": "Datei ablegen",
+      "s1": "XML oder PDF in das Feld ziehen. Nichts wird hochgeladen.",
+      "s2Title": "Format wird erkannt",
+      "s2": "XRechnung (UBL oder CII) oder ZUGFeRD – inklusive Profil, automatisch.",
+      "s3Title": "Lesen, speichern, drucken",
+      "s3": "Die Rechnung erscheint übersichtlich. Als PDF speichern oder direkt drucken."
+    },
+    "faqEyebrow": "Häufige Fragen",
+    "faqTitle": "Kurz erklärt.",
+    "faq": {
+      "q1": "Ab wann muss ich E-Rechnungen ausstellen?",
+      "a1": "Unternehmen mit mehr als 800.000 € Vorjahresumsatz ab dem 1. Januar 2027, alle übrigen Unternehmen im B2B-Geschäft ab dem 1. Januar 2028. Empfangen können müssen alle Unternehmen bereits seit dem 1. Januar 2025.",
+      "q2": "Ist ein PDF eine E-Rechnung?",
+      "a2": "Nein. Eine E-Rechnung enthält strukturierte Daten nach der Norm EN 16931 (XML). Ein reines PDF ist eine „sonstige Rechnung“. ZUGFeRD ist ein PDF mit eingebetteter XML-Datei und zählt – außer in den Profilen MINIMUM und BASIC-WL – als E-Rechnung.",
+      "q3": "Muss ich als Kleinunternehmer E-Rechnungen empfangen?",
+      "a3": "Ja. Kleinunternehmer (§ 19 UStG) sind vom Ausstellen ausgenommen, müssen E-Rechnungen aber empfangen können. Dafür genügt z. B. ein E-Mail-Postfach und ein Viewer wie dieser.",
+      "q4": "Werden meine Dateien hochgeladen?",
+      "a4": "Nein. Die Datei wird ausschließlich in Ihrem Browser verarbeitet und nie an unseren Server übertragen."
+    },
+    "ctaTitle": "Ihre nächste E‑Rechnung ist nur einen Klick entfernt.",
+    "ctaButton": "Jetzt kostenlos öffnen",
+    "anim": {
+      "title": "Rechnung",
+      "f1": "Rechnungsnr.",
+      "f2": "Datum",
+      "f3": "Leitweg-ID",
+      "f4": "Umsatzsteuer",
+      "f5": "Gesamt brutto"
+    }
   },
   "viewer": {
     "metaTitle": "E-Rechnung Viewer kostenlos – XRechnung & ZUGFeRD öffnen",
@@ -86,10 +155,11 @@
       "openOther": "Andere Datei öffnen",
       "print": "Drucken",
       "pdf": "Als PDF speichern",
-      "copyLink": "Link zum Viewer kopieren",
+      "copyLink": "Link teilen",
       "copied": "Link kopiert",
       "validateHint": "Diese Ansicht prüft die Datei nicht auf Fehler. Die Prüfung nach den offiziellen Regeln (KoSIT) folgt in Kürze.",
-      "pdfFooter": "Lesbare Darstellung einer E-Rechnung, erstellt mit E-Rechnungslupe. Maßgeblich sind die XML-Daten der Originaldatei."
+      "pdfFooter": "Lesbare Darstellung einer E-Rechnung, erstellt mit E-Rechnungslupe. Maßgeblich sind die XML-Daten der Originaldatei.",
+      "pdfDone": "PDF gespeichert"
     },
     "invoice": {
       "invoice": "Rechnung",
@@ -175,10 +245,12 @@
       "q4": "Ist die angezeigte Rechnung rechtlich verbindlich?",
       "a4": "Maßgeblich sind die strukturierten XML-Daten der E-Rechnung. Die Ansicht ist eine Lesehilfe. Für die Archivierung bewahren Sie bitte die Originaldatei auf (GoBD)."
     },
-    "breadcrumbHome": "Startseite"
+    "breadcrumbHome": "Startseite",
+    "eyebrow": "Kostenloses Werkzeug"
   },
   "legal": {
     "standDate": "Stand: 18.11.2026",
-    "placeholderNotice": "Platzhalter – wird vor dem Livegang ergänzt."
+    "placeholderNotice": "Platzhalter – wird vor dem Livegang ergänzt.",
+    "eyebrow": "Rechtliches"
   }
 }

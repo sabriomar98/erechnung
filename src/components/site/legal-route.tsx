@@ -19,7 +19,7 @@ export function legalRoute(doc: Doc, href: AppPathname) {
     const t = await getTranslations({ locale, namespace: "legal" });
     const d = doc[locale];
     return (
-      <LegalPage title={d.title} stand={t("standDate")}>
+      <LegalPage eyebrow={t("eyebrow")} title={d.title} stand={t("standDate")}>
         {d.body}
       </LegalPage>
     );
