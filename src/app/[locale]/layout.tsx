@@ -6,7 +6,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { routing } from "@/i18n/routing";
-import { SITE_NAME, SITE_URL } from "@/config/site";
+import { ALLOW_INDEXING, SITE_NAME, SITE_URL } from "@/config/site";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import "../globals.css";
@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
     description: t("tagline"),
     applicationName: SITE_NAME,
+    robots: ALLOW_INDEXING ? undefined : { index: false, follow: false },
     verification: {
       google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
       other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION

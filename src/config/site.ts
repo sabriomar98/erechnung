@@ -11,3 +11,11 @@ function origin(): string {
 export const SITE_URL = origin().replace(/\/$/, "");
 export const BMF_EINVOICE_URL =
   "https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html";
+
+/**
+ * Indexing is opt-in: only when NEXT_PUBLIC_ALLOW_INDEXING=true on the production environment.
+ * Keeps search engines away while the Impressum still has placeholders (go-live switch).
+ */
+export const ALLOW_INDEXING =
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" &&
+  (process.env.VERCEL_ENV === "production" || !process.env.VERCEL_ENV);

@@ -40,4 +40,6 @@ test("language switch keeps the page", async ({ page }) => {
 test("sitemap and robots are served", async ({ request }) => {
   expect((await request.get("/sitemap.xml")).ok()).toBe(true);
   expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
+  // Indexing is opt-in (NEXT_PUBLIC_ALLOW_INDEXING): default build must disallow crawling.
+  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
 });
