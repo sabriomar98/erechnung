@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getPathname } from "@/i18n/navigation";
 import { routing, type AppPathname, type Locale } from "@/i18n/routing";
-import { SITE_NAME, SITE_URL } from "@/config/site";
+import { ALLOW_INDEXING, SITE_NAME, SITE_URL } from "@/config/site";
 
 export function absoluteUrl(locale: Locale, href: AppPathname): string {
   const path = getPathname({ locale, href });
@@ -35,6 +35,7 @@ export function pageMetadata(opts: {
       locale: locale === "de" ? "de_DE" : "en_US",
     },
     twitter: { card: "summary_large_image", title, description },
-    robots: noindex ? { index: false, follow: true } : undefined,
+    // Page metadata replaces the layout's `robots`, so the go-live switch is applied here too.
+    robots: noindex || !ALLOW_INDEXING ? { index: false, follow: true } : undefined,
   };
 }

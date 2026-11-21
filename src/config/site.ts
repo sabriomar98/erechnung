@@ -14,7 +14,8 @@ export const BMF_EINVOICE_URL =
 
 /**
  * Indexing is opt-in: only when NEXT_PUBLIC_ALLOW_INDEXING=true on the production environment.
- * Keeps search engines away while the Impressum still has placeholders (go-live switch).
+ * While false, every response carries `noindex` (meta tag + X-Robots-Tag header) so search engines
+ * drop the pages while the Impressum still has placeholders (go-live switch). robots.txt stays open.
  */
 export const ALLOW_INDEXING =
   process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" &&

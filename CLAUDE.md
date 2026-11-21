@@ -67,7 +67,7 @@ npm 11 bloque les scripts d'install non approuvés : `esbuild` approuvé (`npm i
 - **Pas de `proxy.ts`** : bug Next 16 en auto-hébergé (boucle 307, vercel/next.js#95528). Les URLs localisées sont des `rewrites`/`redirects` statiques générées par `src/i18n/url-rules.ts` depuis `routing.pathnames`. Ajouter une page = ajouter son entrée dans `pathnames` (+ test `url-rules.test.ts`).
 - Routes internes hors `[locale]` (`/design-preview`, `/design-system`) : à exclure dans `internalRoots`.
 - `dynamicParams` interdit (incompatible `cacheComponents`) : la locale est validée dans `src/i18n/request.ts`.
-- Indexation opt-in : `NEXT_PUBLIC_ALLOW_INDEXING=true` en production uniquement (sinon robots `Disallow` + meta `noindex`).
+- Indexation opt-in : `NEXT_PUBLIC_ALLOW_INDEXING=true` en production uniquement (sinon meta `noindex` + en-tête `X-Robots-Tag`). **Ne jamais bloquer par `robots.txt`** : Google ne verrait pas le `noindex` (« indexée malgré le blocage »).
 
 ## Design & mouvement (règles pour toutes les pages)
 

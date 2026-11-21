@@ -47,8 +47,8 @@ test("language switch keeps the page", async ({ page }) => {
 test("sitemap and robots are served", async ({ request }) => {
   expect((await request.get("/sitemap.xml")).ok()).toBe(true);
   expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
-  // Indexing is opt-in (NEXT_PUBLIC_ALLOW_INDEXING): default build must disallow crawling.
-  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+  // Crawling stays open so Google can read the noindex; indexing is opt-in.
+  expect(await (await request.get("/robots.txt")).text()).toContain("Allow: /");
 });
 
 test("mobile menu opens, traps Escape and returns focus", async ({ page, isMobile }) => {
@@ -81,5 +81,11 @@ test("unknown URL shows the animated 404", async ({ page }) => {
 test("internal design system page is served and not indexable", async ({ page }) => {
   const res = await page.goto("/design-system");
   expect(res?.status()).toBe(200);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+test("without the indexing flag every page is noindex (meta + header)", async ({ page }) => {
+  const res = await page.goto("/");
+  expect(res?.headers()["x-robots-tag"]).toContain("noindex");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { localeRedirects, localeRewrites } from "./src/i18n/url-rules";
+import { ALLOW_INDEXING } from "./src/config/site";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -55,7 +56,9 @@ const nextConfig: NextConfig = {
     return localeRedirects();
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    // Until indexing is switched on, also mark non-HTML responses (sitemap, OG images, samples).
+    const noindex = ALLOW_INDEXING ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [{ source: "/(.*)", headers: [...securityHeaders, ...noindex] }];
   },
 };
 
