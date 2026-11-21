@@ -2,18 +2,6 @@ import type { ReactNode } from "react";
 import { ReadingProgress } from "@/components/motion/reading-progress";
 import { Chip, Container, Eyebrow } from "@/components/ds/primitives";
 
-/** Visible marker for data the operator still has to provide. Grep for "TODO-IMPRESSUM". */
-export function Placeholder({ children }: { children: ReactNode }) {
-  return (
-    <mark
-      data-placeholder="TODO-IMPRESSUM"
-      className="bg-warning-soft text-foreground ring-warning/40 rounded px-1 ring-1"
-    >
-      [{children}]
-    </mark>
-  );
-}
-
 export function LegalPage({
   eyebrow,
   title,

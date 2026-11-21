@@ -19,7 +19,7 @@ Statut : **direction B « Papier & Siegel » appliquée** (choix d'Omar le 18/11
 - [x] Versions vérifiées, install sans conflit (ESLint 9.39.5 : eslint-config-next n'accepte pas encore ESLint 10 ; TS 6.0.3).
 - [x] Spikes : validation navigateur (parité KoSIT 86/86), génération, extraction PDF, parsing.
 - [x] Outillage : Prettier, Husky + lint-staged, Vitest, Playwright, CI (`.github/workflows/ci.yml`).
-- [x] i18n de/en (allemand sans préfixe, slugs anglais), layout, pages légales (placeholders `TODO-IMPRESSUM`).
+- [x] i18n de/en (allemand sans préfixe, slugs anglais), layout, pages légales.
 
 **Sprint 1 — Viewer (2026-11-18)**
 
@@ -62,7 +62,7 @@ Statut : **direction B « Papier & Siegel » appliquée** (choix d'Omar le 18/11
 - Schematron ZUGFeRD (FeRD) : source et licence.
 - PDF/A-3 du Factur-X généré (veraPDF, police embarquée) — Sprint 3.
 - Vercel Analytics : événements personnalisés → plan Pro probablement requis ; usage commercial interdit sur Hobby.
-- Datenschutzerklärung : représentant UE (art. 27 RGPD) nécessaire car l'exploitant est hors UE.
+- **Décision d'Omar (21/11/2026) : aucune donnée personnelle sur le site.** Impressum/Datenschutz = « Toumaï Digital Solutions, Marokko » + `kontakt@erechnungslupe.de`. Risque juridique assumé et signalé : incomplet au sens du § 5 DDG (pas de nom de personne responsable ni d'adresse) et pas de représentant UE (art. 27 RGPD). Options légales documentées : société + adresse de domiciliation, ou partenaire allemand.
 
 ### Prochaine étape
 

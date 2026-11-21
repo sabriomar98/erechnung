@@ -1,5 +1,9 @@
 // Brand and canonical origin. Until the domain is bought, Vercel's production URL is used.
 export const SITE_NAME = "E-Rechnungslupe";
+/** Public operator identity: brand only, no personal data (operator decision, 21/11/2026). */
+export const OPERATOR_NAME = "Toumaï Digital Solutions";
+/** Dedicated address, forwarded privately (Cloudflare Email Routing). */
+export const CONTACT_EMAIL = "kontakt@erechnungslupe.de";
 
 function origin(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;

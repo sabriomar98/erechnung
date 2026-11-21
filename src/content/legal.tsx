@@ -1,22 +1,15 @@
 import type { ReactNode } from "react";
-import { Placeholder as P } from "@/components/site/legal-page";
-import { SITE_NAME } from "@/config/site";
+import { CONTACT_EMAIL, OPERATOR_NAME, SITE_NAME } from "@/config/site";
 
-// Legal texts are drafts: operator data is marked with <P> (grep TODO-IMPRESSUM) and the
-// whole set must be reviewed before go-live. German version is authoritative.
+// Operator decision (21/11/2026): no personal data on the site — brand + dedicated contact
+// address only. German version is authoritative. Legal review recommended before indexing.
 
 type LegalDoc = { title: string; description: string; body: ReactNode };
 type Locale = "de" | "en";
 
 const operatorBlock = (
   <p>
-    <P>Vor- und Nachname des Inhabers</P>
-    <br />
-    Toumaï Digital Solutions <P>Rechtsform</P>
-    <br />
-    <P>Straße und Hausnummer</P>
-    <br />
-    <P>Postleitzahl, Ort</P>
+    {OPERATOR_NAME}
     <br />
     Marokko / Morocco
   </p>
@@ -24,9 +17,7 @@ const operatorBlock = (
 
 const contactBlock = (
   <p>
-    E-Mail: <P>E-Mail-Adresse</P>
-    <br />
-    Telefon: <P>Telefonnummer</P>
+    E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
   </p>
 );
 
@@ -36,22 +27,10 @@ export const impressum: Record<Locale, LegalDoc> = {
     description: `Impressum von ${SITE_NAME} – Angaben gemäß § 5 DDG.`,
     body: (
       <>
-        <h2>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
+        <h2>Anbieter</h2>
         {operatorBlock}
         <h2>Kontakt</h2>
         {contactBlock}
-        <h2>Register und Steuern</h2>
-        <p>
-          Handelsregister (Registre de Commerce): <P>RC-Nummer und Ort</P>
-          <br />
-          ICE: <P>ICE-Nummer</P>
-          <br />
-          Identifiant Fiscal: <P>IF-Nummer</P>
-        </p>
-        <h2>Verantwortlich für den Inhalt</h2>
-        <p>
-          <P>Vor- und Nachname, Anschrift wie oben</P>
-        </p>
         <h2>Verbraucherstreitbeilegung</h2>
         <p>
           Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
@@ -73,18 +52,10 @@ export const impressum: Record<Locale, LegalDoc> = {
     body: (
       <>
         <p>This is a translation. The German version (Impressum) is legally binding.</p>
-        <h2>Information pursuant to § 5 German Digital Services Act (DDG)</h2>
+        <h2>Provider</h2>
         {operatorBlock}
         <h2>Contact</h2>
         {contactBlock}
-        <h2>Registration and tax</h2>
-        <p>
-          Trade register (Registre de Commerce): <P>RC number and city</P>
-          <br />
-          ICE: <P>ICE number</P>
-          <br />
-          Tax ID (IF): <P>IF number</P>
-        </p>
         <h2>Liability for content</h2>
         <p>
           The content of this website has been prepared with care but is not tax or legal advice. We
@@ -117,14 +88,7 @@ export const datenschutz: Record<Locale, LegalDoc> = {
         <h2>2. Verantwortlicher</h2>
         {operatorBlock}
         {contactBlock}
-        <h2>3. Vertreter in der EU (Art. 27 DSGVO)</h2>
-        <p>
-          <P>
-            Name und Anschrift des EU-Vertreters – erforderlich, da der Verantwortliche außerhalb
-            der EU sitzt und Personen in der EU adressiert
-          </P>
-        </p>
-        <h2>4. Hosting und Server-Logfiles</h2>
+        <h2>3. Hosting und Server-Logfiles</h2>
         <p>
           Diese Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA,
           gehostet. Beim Aufruf verarbeitet Vercel technisch notwendige Daten (u. a. IP-Adresse,
@@ -134,7 +98,7 @@ export const datenschutz: Record<Locale, LegalDoc> = {
           unter dem EU-US Data Privacy Framework zertifiziert; zusätzlich bestehen
           Standardvertragsklauseln. Mit Vercel besteht ein Vertrag zur Auftragsverarbeitung.
         </p>
-        <h2>5. Reichweitenmessung (Vercel Web Analytics, Speed Insights)</h2>
+        <h2>4. Reichweitenmessung (Vercel Web Analytics, Speed Insights)</h2>
         <p>
           Wir messen Seitenaufrufe und Ladezeiten mit Vercel Web Analytics und Speed Insights. Es
           werden keine Cookies gesetzt und keine Informationen auf Ihrem Endgerät gespeichert.
@@ -142,18 +106,18 @@ export const datenschutz: Record<Locale, LegalDoc> = {
           Wiedererkennung über Tage hinweg erlaubt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
           (Verbesserung des Angebots). Inhalte Ihrer Dateien werden dabei nie übertragen.
         </p>
-        <h2>6. Kontakt per E-Mail</h2>
+        <h2>5. Kontakt per E-Mail</h2>
         <p>
           Wenn Sie uns schreiben, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6
           Abs. 1 lit. b bzw. f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind.
         </p>
-        <h2>7. Ihre Rechte</h2>
+        <h2>6. Ihre Rechte</h2>
         <p>
           Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
           Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht auf Beschwerde bei
           einer Datenschutz-Aufsichtsbehörde.
         </p>
-        <h2>8. Änderungen</h2>
+        <h2>7. Änderungen</h2>
         <p>
           Wir passen diese Erklärung an, wenn sich unsere Dienste ändern (z. B. bei Einführung von
           Benutzerkonten). Es gilt die jeweils hier veröffentlichte Fassung.
@@ -179,11 +143,7 @@ export const datenschutz: Record<Locale, LegalDoc> = {
         <h2>2. Controller</h2>
         {operatorBlock}
         {contactBlock}
-        <h2>3. EU representative (Art. 27 GDPR)</h2>
-        <p>
-          <P>Name and address of the EU representative</P>
-        </p>
-        <h2>4. Hosting and server logs</h2>
+        <h2>3. Hosting and server logs</h2>
         <p>
           This website is hosted by Vercel Inc., USA. Vercel processes technically necessary data
           (e.g. IP address, time, requested URL, user agent) to deliver the website and protect it
@@ -191,12 +151,12 @@ export const datenschutz: Record<Locale, LegalDoc> = {
           certified under the EU-US Data Privacy Framework; standard contractual clauses and a data
           processing agreement are in place.
         </p>
-        <h2>5. Audience measurement</h2>
+        <h2>4. Audience measurement</h2>
         <p>
           We use Vercel Web Analytics and Speed Insights without cookies and without storing
           anything on your device (Art. 6(1)(f) GDPR). File contents are never transmitted.
         </p>
-        <h2>6. Your rights</h2>
+        <h2>5. Your rights</h2>
         <p>
           You have the rights of access, rectification, erasure, restriction, portability and
           objection (Art. 15–21 GDPR) and the right to lodge a complaint with a supervisory
@@ -235,10 +195,6 @@ export const nutzungsbedingungen: Record<Locale, LegalDoc> = {
         <p>
           Sie bleiben Inhaber Ihrer Dateien. Da die Verarbeitung lokal in Ihrem Browser erfolgt,
           erhalten wir keinen Zugriff darauf.
-        </p>
-        <h2>5. Anwendbares Recht</h2>
-        <p>
-          <P>Rechtswahl und Gerichtsstand – mit Rechtsberatung festlegen</P>
         </p>
       </>
     ),
@@ -281,7 +237,7 @@ const licenseList = (
     <li>@e-invoice-eu/core: © Guido Flohr, WTFPL</li>
     <li>pdf-lib: MIT License; fast-xml-parser: MIT License; @xmldom/xmldom: MIT License</li>
     <li>Next.js, React, Tailwind CSS, lucide: MIT/ISC License</li>
-    <li>Schriftart Geist: SIL Open Font License 1.1</li>
+    <li>Schriftarten Inter und JetBrains Mono: SIL Open Font License 1.1</li>
   </ul>
 );
 
