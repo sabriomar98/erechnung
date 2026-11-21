@@ -1,0 +1,81 @@
+keyword,cluster,intent,target_url,priority,status
+e rechnung öffnen,viewer,tool,/e-rechnung-viewer,1,published
+e-rechnung viewer kostenlos,viewer,tool,/e-rechnung-viewer,1,published (secondary)
+e rechnung anzeigen,viewer,tool,/e-rechnung-viewer,2,published (secondary)
+e rechnung öffnen online,viewer,tool,/e-rechnung-viewer,2,published (secondary)
+xml rechnung öffnen,viewer,tool,/e-rechnung-viewer,2,published (secondary)
+e rechnung öffnen mac,viewer,tool,/xrechnung-oeffnen,3,published (section)
+e rechnung mit adobe öffnen,viewer,tool,/zugferd-oeffnen,3,planned (add section: PDF-Programme / Anhänge)
+xrechnung öffnen,xrechnung-viewer,tool,/xrechnung-oeffnen,1,published
+xrechnung viewer,xrechnung-viewer,tool,/xrechnung-oeffnen,1,published (secondary)
+x rechnung öffnen,xrechnung-viewer,tool,/xrechnung-oeffnen,2,published (variant)
+xrechnung lesen,xrechnung-viewer,tool,/xrechnung-oeffnen,2,published (secondary)
+xrechnung öffnen und drucken,xrechnung-viewer,tool,/xrechnung-oeffnen,2,published (secondary)
+xrechnung outlook öffnen,xrechnung-viewer,tool,/xrechnung-oeffnen,3,published (section + FAQ)
+zugferd öffnen,zugferd-viewer,tool,/zugferd-oeffnen,1,published
+zugferd viewer,zugferd-viewer,tool,/zugferd-oeffnen,1,published (secondary)
+zugferd xml anzeigen,zugferd-viewer,tool,/zugferd-oeffnen,2,published (secondary)
+zugferd rechnung öffnen kostenlos,zugferd-viewer,tool,/zugferd-oeffnen,2,published (secondary)
+xrechnung in pdf umwandeln,pdf-export,tool,/xrechnung-in-pdf-umwandeln,1,published
+xml rechnung in pdf umwandeln,pdf-export,tool,/xrechnung-in-pdf-umwandeln,1,published (secondary)
+xrechnung in pdf umwandeln kostenlos,pdf-export,tool,/xrechnung-in-pdf-umwandeln,2,published (secondary)
+xrechnung validator,validator,tool,/xrechnung-validator,1,planned (Sprint 2 - tool not built yet)
+xrechnung prüfen,validator,tool,/xrechnung-validator,1,planned (Sprint 2)
+e-rechnung prüfen,validator,tool,/e-rechnung-pruefen,1,planned (Sprint 2)
+zugferd validator,validator,tool,/zugferd-validator,2,planned (Sprint 2 - needs FeRD rules licence check)
+e rechnung erstellen kostenlos,generator,tool,/e-rechnung-erstellen,1,planned (Sprint 3)
+xrechnung erstellen kostenlos,generator,tool,/xrechnung-erstellen,1,planned (Sprint 3)
+zugferd erstellen kostenlos,generator,tool,/zugferd-erstellen,2,planned (Sprint 3)
+e rechnung pflicht 2027,pflicht,info,/ratgeber/e-rechnung-pflicht-2027,1,published
+e-rechnungspflicht,pflicht,info,/ratgeber/e-rechnung-pflicht-2027,1,published (secondary)
+e rechnung pflicht ab wann,pflicht,info,/ratgeber/e-rechnung-pflicht-2027,1,published (secondary)
+e rechnung 800.000 euro,pflicht,info,/ratgeber/e-rechnung-pflicht-2027,1,published (secondary)
+e rechnung pflicht 2028,pflicht,info,/ratgeber/e-rechnung-pflicht-2027,2,published (secondary)
+e rechnung bußgeld,pflicht,info,/ratgeber/e-rechnung-pflicht-2027,2,published (section)
+e-rechnung vorsteuerabzug,pflicht,info,/ratgeber/e-rechnung-pflicht-2027,2,published (section)
+e rechnung pflicht kleinunternehmer,kleinunternehmer,info,/ratgeber/e-rechnung-kleinunternehmer,1,published
+e rechnung kleinunternehmer empfangen,kleinunternehmer,info,/ratgeber/e-rechnung-kleinunternehmer,1,published (secondary)
+e rechnung kleinunternehmer 2028,kleinunternehmer,info,/ratgeber/e-rechnung-kleinunternehmer,2,published (secondary)
+ist pdf eine e-rechnung,pdf,info,/ratgeber/ist-pdf-eine-e-rechnung,1,published
+pdf ist keine e rechnung,pdf,info,/ratgeber/ist-pdf-eine-e-rechnung,2,published (variant)
+e rechnung empfangen,empfang,info,/ratgeber/e-rechnung-empfangen,1,published
+e rechnung empfangen pflicht,empfang,info,/ratgeber/e-rechnung-empfangen,1,published (secondary)
+e rechnung empfangen kostenlos,empfang,info,/ratgeber/e-rechnung-empfangen,2,published (secondary)
+e rechnung archivieren,empfang,info,/ratgeber/e-rechnung-empfangen,2,published (section)
+gobd e-rechnung,empfang,info,/ratgeber/e-rechnung-empfangen,3,published (section)
+e rechnung ausnahmen,ausnahmen,info,/ratgeber/e-rechnung-ausnahmen,1,published
+kleinbetragsrechnung e-rechnung,ausnahmen,info,/ratgeber/e-rechnung-ausnahmen,2,published (section)
+fahrausweis e-rechnung,ausnahmen,info,/ratgeber/e-rechnung-ausnahmen,3,published (section)
+e rechnung verein,ausnahmen,info,/ratgeber/e-rechnung-ausnahmen,2,published (section)
+e rechnung privatkunden,ausnahmen,info,/ratgeber/e-rechnung-ausnahmen,2,published (section)
+e rechnung handwerker,zielgruppen,info,/ratgeber/e-rechnung-handwerker,2,planned
+e rechnung freiberufler,zielgruppen,info,/ratgeber/e-rechnung-freiberufler,2,planned
+xrechnung vs zugferd,formate,comparison,/ratgeber/xrechnung-vs-zugferd,1,published
+was ist xrechnung,formate,info,/glossar#xrechnung,2,published (glossary)
+was ist zugferd,formate,info,/glossar#zugferd,2,published (glossary)
+zugferd profile,formate,info,/ratgeber/xrechnung-vs-zugferd,2,published (section)
+cii vs ubl,formate,info,/ratgeber/xrechnung-vs-zugferd,3,published (section)
+factur-x,formate,info,/glossar#factur-x,3,published (glossary)
+en 16931,formate,info,/glossar#en-16931,3,published (glossary)
+peppol,formate,info,/glossar#peppol,3,published (glossary)
+leitweg-id,leitweg,info,/ratgeber/leitweg-id,1,published
+leitweg id finden,leitweg,info,/ratgeber/leitweg-id,1,published (secondary)
+leitweg id beispiel,leitweg,info,/ratgeber/leitweg-id,2,published (secondary)
+reverse charge e-rechnung,steuer,info,/ratgeber/reverse-charge-e-rechnung,2,planned
+gutschrift e-rechnung,steuer,info,/ratgeber/gutschrift-e-rechnung,2,planned
+e rechnung korrigieren,steuer,info,/ratgeber/e-rechnung-korrigieren,2,planned
+xrechnung fehlercodes,fehler,info,/fehlercodes,1,published (hub)
+xrechnung fehler,fehler,info,/fehlercodes,1,published (hub)
+br-de-15,fehler,info,/fehlercodes/br-de-15,1,published
+br-de-21,fehler,info,/fehlercodes/br-de-21,1,published
+br-de-17,fehler,info,/fehlercodes/br-de-17,1,published
+br-de-18,fehler,info,/fehlercodes/br-de-18,1,published
+br-de-tmp-32,fehler,info,/fehlercodes/br-de-tmp-32,1,published
+br-de-27,fehler,info,/fehlercodes/br-de-2 (group),2,published (group)
+xrechnung fehler buyer electronic address must be provided,fehler,info,/fehlercodes/peppol-en16931-r010,1,published
+br-co-10 xrechnung,fehler,info,/fehlercodes/br-co-10,1,published
+br-co-16,fehler,info,/fehlercodes/br-co-16,2,published
+e rechnung software kostenlos,vergleich,comparison,/ratgeber/e-rechnung-software-kostenlos,3,planned (needs verified competitor facts)
+xrechnung software vergleich,vergleich,comparison,/ratgeber/xrechnung-software-vergleich,3,planned
+xrechnung viewer (en),en,tool,/en/e-invoice-viewer,2,published
+germany e-invoicing 2027,en,info,/en/guides/germany-e-invoicing-2027,3,planned

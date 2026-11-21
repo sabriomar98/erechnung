@@ -27,4 +27,19 @@ describe("locale URL rules", () => {
       permanent: true,
     });
   });
+
+  it("never emits Next-invalid dynamic segments like [slug]", () => {
+    const all = [...localeRewrites().beforeFiles, ...localeRedirects()];
+    for (const r of all) {
+      // Regex classes like [^/] are fine; Next-invalid next-intl segments look like [param].
+      expect(r.source).not.toMatch(/\[\w+\]|\[\.\.\.\w+\]/);
+      expect(r.destination).not.toMatch(/\[\w+\]|\[\.\.\.\w+\]/);
+    }
+  });
+
+  it("sends unknown content slugs to the static 404", () => {
+    const rules = localeRewrites().beforeFiles;
+    expect(rules[0]).toMatchObject({ destination: "/de/gone" });
+    expect(rules.some((r) => r.source.startsWith("/fehlercodes/:slug"))).toBe(true);
+  });
 });

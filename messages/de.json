@@ -15,7 +15,11 @@
       "deadlines": "Pflicht 2027",
       "faq": "FAQ",
       "cta": "Datei öffnen",
-      "close": "Menü schließen"
+      "close": "Menü schließen",
+      "guides": "Ratgeber",
+      "errors": "Fehlercodes",
+      "glossary": "Glossar",
+      "about": "Über uns"
     },
     "footer": {
       "tools": "Werkzeuge",
@@ -38,7 +42,9 @@
     "theme": {
       "toLight": "Helles Design aktivieren",
       "toDark": "Dunkles Design aktivieren"
-    }
+    },
+    "home": "Startseite",
+    "breadcrumb": "Brotkrümelnavigation"
   },
   "home": {
     "metaTitle": "E-Rechnung kostenlos öffnen & lesen – XRechnung und ZUGFeRD",

@@ -49,6 +49,27 @@ Statut : **direction B « Papier & Siegel » appliquée** (choix d'Omar le 18/11
 - [x] Tests : 224 unitaires, 18 E2E.
 - Non fait (pas de page concernée encore) : pages codes d'erreur (Shiki, diff), guides (TOC collante), générateur — à construire directement dans ce design aux Sprints 2, 3 et 5. View Transitions API non utilisée (encore expérimentale dans Next 16.4).
 
+**Chantier SEO & contenu (21/11/2026)**
+
+- [x] Faits vérifiés avant rédaction : BMF FAQ (échéances, exceptions, Vorsteuer, § 26a UStG, archivage), seuils Kleinunternehmer 2025 (25 000 € / 100 000 €, BMF 18.03.2025), format Leitweg-ID (spec KoSIT 2.0.2 : 2–12 / 30 caractères, A=10…Z=35, modulo 97-10 recalculé), **aucun report de la Stufe 2027 voté** (DHZ 19.11.2026).
+- [x] `docs/seo/keyword-map.csv` (80 mots-clés : 64 publiés, 16 planifiés ; 1 URL principale chacun), `docs/seo/serp-notes.md` (autocomplete + top 5 SERP), `docs/seo/gsc-weekly.md` (routine hebdo), `docs/launch.md`.
+- [x] 38 URLs indexables / ~25 000 mots : 3 pages outils (`/xrechnung-oeffnen`, `/zugferd-oeffnen`, `/xrechnung-in-pdf-umwandeln`) avec le viewer intégré, hub `/ratgeber` + 7 guides, hub `/fehlercodes` + 20 pages (43 codes, texte officiel extrait de la config KoSIT 2026-08-31 via `npm run rules`), `/glossar` (DefinedTermSet), `/ueber-uns`.
+- [x] Infra : `/og?title=` (image OG par page), fil d'Ariane + BreadcrumbList, « Verwandte Themen », sitemap piloté par les registres de contenu, pages DE-only sans hreflang `en`, 404 réel au premier appel pour les slugs inconnus (règle de réécriture + test de synchro), `npm run seo:audit` (0 problème), 35 E2E + 232 tests unitaires.
+- Écart assumé : les guides font 550–1 250 mots (cible du brief : 1 500–3 000). Pas de remplissage : le pilier « Pflicht 2027 » est le plus long ; les autres seront étoffés avec les données Search Console.
+- Reporté (pas de page creuse) : pages Validator/Generator (outils non construits), guides Handwerker/Freiberufler/Reverse-Charge/Gutschrift/Korrektur, comparatifs concurrents (faits non vérifiés), glossaire/guides en anglais.
+
+### TODO: vérifier (non publié ou à confirmer avant relecture)
+
+- `e rechnung mit adobe öffnen` : pas encore couvert (section à ajouter, comportement des lecteurs PDF).
+- Citation « Beratungspraxis / Vorsteuer nicht beanstandet » **retirée** (source de seconde main, Grant Thornton) — ne pas republier sans source BMF.
+- Guide Kleinunternehmer : « Hinweis auf Steuerbefreiung nötig » (§ 14 Abs. 4 Nr. 8 UStG) — formulé de façon générale, à faire confirmer.
+- Guide « Ausnahmen » : ligne « Ärzte / steuerfreie Heilbehandlungen » repose sur BMF FAQ 4 (§ 4 Nr. 8–29) — à faire relire par un conseiller fiscal.
+- Pages d'erreur : exemples XML illustratifs (non issus de la testsuite) ; la sémantique « fatal / warning / information » vient du fichier officiel, mais KoSIT peut dégrader certains codes selon le scénario (customLevel) — ne pas affirmer qu'un code est « toujours bloquant ».
+
+### À faire relire par un germanophone natif (tous les textes allemands nouveaux)
+
+`src/content/guides/*.tsx` (7 guides), `src/content/tools.tsx` (3 pages outils), `src/content/error-codes/pages.ts` (20 pages), `src/content/glossary.ts`, `src/app/[locale]/ueber-uns/page.tsx`, textes de `docs/launch.md`.
+
 ### Problèmes rencontrés
 
 - Routage : boucle 307 en `next start` avec le proxy next-intl (bug Next 16 vercel/next.js#95528) → **proxy supprimé**, réécritures/redirections statiques générées depuis `routing.pathnames` (`src/i18n/url-rules.ts`). Bonus : pages servies sans middleware.
@@ -67,4 +88,5 @@ Statut : **direction B « Papier & Siegel » appliquée** (choix d'Omar le 18/11
 ### Prochaine étape
 
 1. Omar : données Impressum + représentant UE → retirer les placeholders, puis `NEXT_PUBLIC_ALLOW_INDEXING=true`, redéployer, soumettre le sitemap.
-2. Sprint 2 — Validator (pipeline de règles KoSIT → SEF, worker Saxon-JS, rapport animé) dans le design system.
+2. Redéployer en production (nouvelles pages) puis re-soumettre le sitemap (38 URLs) dans Search Console ; demander l'indexation de `/` et `/xrechnung-oeffnen`.
+3. Sprint 2 — Validator (pipeline de règles KoSIT → SEF, worker Saxon-JS, rapport animé) dans le design system.

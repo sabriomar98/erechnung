@@ -31,11 +31,39 @@ export async function SiteFooter() {
             {t("footer.tools")}
           </p>
           <ul className="mt-4 space-y-2.5">
-            <li>
-              <Link href="/e-rechnung-viewer" className="link-underline">
-                {t("nav.viewer")}
-              </Link>
-            </li>
+            {(
+              [
+                ["/e-rechnung-viewer", t("nav.viewer")],
+                ["/xrechnung-oeffnen", "XRechnung öffnen"],
+                ["/zugferd-oeffnen", "ZUGFeRD öffnen"],
+                ["/xrechnung-in-pdf-umwandeln", "XRechnung in PDF"],
+              ] as const
+            ).map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="link-underline">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="text-brass mt-8 text-xs font-semibold tracking-[0.12em] uppercase">
+            Wissen
+          </p>
+          <ul className="mt-4 space-y-2.5">
+            {(
+              [
+                ["/ratgeber", t("nav.guides")],
+                ["/fehlercodes", t("nav.errors")],
+                ["/glossar", t("nav.glossary")],
+                ["/ueber-uns", t("nav.about")],
+              ] as const
+            ).map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="link-underline">
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>

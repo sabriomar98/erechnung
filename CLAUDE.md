@@ -81,6 +81,28 @@ npm 11 bloque les scripts d'install non approuvés : `esbuild` approuvé (`npm i
 - Routes internes hors `[locale]` : `request.ts` retombe sur `de` (sinon 404 au prerender) ; les ajouter à `internalRoots` dans `url-rules.ts`.
 - Captures : `node scripts/screenshots.mjs docs/screenshots/<dir>` (serveur prod :3100, clair 390/1440 + sombre 1440). Lighthouse : voir `docs/lighthouse/README.md` (Chrome de Playwright via `CHROME_PATH`).
 
+## SEO & Content Rules (obligatoires pour toute page)
+
+- **Un mot-clé principal par URL**, déclaré dans `docs/seo/keyword-map.csv` avant d'écrire. Jamais deux pages sur la même requête.
+- Mot-clé principal dans : `<title>` (≤ 60 car., en tête), H1, URL courte, meta description (≤ 155 car., avec appel à l'action), 100 premiers mots.
+- **Pas de page creuse** : un outil non construit n'a pas de page ; un code d'erreur sans contenu rédigé n'a pas de page (il reste listé sur le hub avec le texte officiel).
+- Pages outils : l'outil en haut, puis 800–1 500 mots (étapes, tableau des formats, erreurs fréquentes, FAQ 6–10, « Verwandte Themen »).
+- Guides (`src/content/guides/*`) : 1 500–3 000 mots ; réponse directe dans les 2 premières phrases ; « Das Wichtigste in Kürze » ; table des matières ; H2 = questions réelles ; tableau(x) ; FAQ ; CTA vers l'outil ; sources officielles liées ; date « Stand » + `updated`.
+- Codes d'erreur (`src/content/error-codes/*`) : message **officiel copié depuis `rules.generated.json`** (jamais de mémoire ; régénérer avec `npm run rules`), explication, cause, correction, XML fautif/corrigé, BT concernés, codes liés, lien vers le viewer/validateur. Codes trop minces → page de groupe.
+- Faits juridiques : uniquement avec source (BMF FAQ, UStG/UStDV, KoSIT, FeRD). Sinon `TODO: vérifier` dans `PROGRESS.md` et **non publié**.
+- JSON-LD via `components/site/json-ld.tsx` : `BreadcrumbList` partout, `Article` (datePublished/dateModified) pour guides et codes, `FAQPage` si FAQ, `WebApplication` pour outils, `DefinedTermSet` pour le glossaire.
+- Maillage : chaque page a un fil d'Ariane visible et une section « Verwandte Themen » (3–5 liens, ancres descriptives, jamais « hier klicken »). Toute page à ≤ 3 clics de l'accueil via les hubs `/ratgeber`, `/fehlercodes`, `/glossar`.
+- Pages de contenu = allemand uniquement pour l'instant : listées dans `DE_ONLY_PREFIXES` (routing.ts) → pas de hreflang `en`, `/en/...` renvoie 404, le sélecteur de langue mène à `/en`.
+- Nouvelle page = ajout au sitemap (registre de contenu), image OG par page (`/og?title=`), pas d'URL modifiée sans redirection 301/308.
+- Texte : « Sie », phrases courtes, paragraphes de 2–4 lignes. Tout nouveau texte allemand est listé pour relecture par un natif dans `PROGRESS.md`.
+
+## Contenu SEO — structure
+
+- Registres : `src/content/guides/` (+ `index.ts`), `src/content/error-codes/pages.ts`, `src/content/tools.tsx`, `src/content/glossary.ts`. Ajouter une entrée suffit pour le sitemap ; **ajouter aussi le slug dans `src/content/slugs.ts`** (réécriture 404 des slugs inconnus) — `slugs.test.ts` échoue sinon.
+- Règles officielles : `npm run rules` régénère `error-codes/rules.generated.json` depuis la config KoSIT épinglée (SHA-256 vérifié). Un `codes: [...]` d'une page doit exister dans ce JSON ; un code n'apparaît que sur une seule page.
+- Liens internes dans le contenu : `next/link` (pas de `<a href="/…">`, règle lint) ; contenu DE-only → pas de préfixe de langue.
+- Contrôles : `npm run seo:audit [baseUrl]` (title ≤ 60, description ≤ 155, 1 H1, JSON-LD valide, mots minimum) avant tout déploiement de contenu.
+
 ## Conventions
 
 - Commits : `feat(module): description en français` (`fix`, `chore`, `docs`, `test`, `refactor`).

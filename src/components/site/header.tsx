@@ -13,8 +13,9 @@ import { MobileMenu } from "./mobile-menu";
 
 const NAV = [
   { href: "/e-rechnung-viewer", key: "viewer" },
-  { href: { pathname: "/", hash: "pflicht" }, key: "deadlines" },
-  { href: { pathname: "/", hash: "faq" }, key: "faq" },
+  { href: "/ratgeber", key: "guides" },
+  { href: "/fehlercodes", key: "errors" },
+  { href: "/glossar", key: "glossary" },
 ] as const;
 
 export function SiteHeader() {

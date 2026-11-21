@@ -1,3 +1,4 @@
+import { DYNAMIC_SLUGS } from "../content/slugs";
 import { routing } from "./routing";
 
 type Rewrite = { source: string; destination: string };
@@ -10,7 +11,11 @@ type Redirect = Rewrite & { permanent: boolean };
 type Pathnames = Record<string, string | Record<string, string>>;
 const pathnames = routing.pathnames as Pathnames;
 
-const join = (prefix: string, path: string) => (path === "/" ? prefix || "/" : `${prefix}${path}`);
+// next-intl uses [param] / [...param]; Next rewrites use :param / :param*.
+const toPattern = (path: string) =>
+  path.replace(/\[\.\.\.(\w+)\]/g, ":$1*").replace(/\[(\w+)\]/g, ":$1");
+const join = (prefix: string, path: string) =>
+  toPattern(path === "/" ? prefix || "/" : `${prefix}${path}`);
 
 function entries() {
   return Object.entries(pathnames).flatMap(([internal, localized]) =>
@@ -29,10 +34,15 @@ function entries() {
 
 export function localeRewrites(): { beforeFiles: Rewrite[] } {
   // Internal design routes live outside [locale] and must not be rewritten to German.
-  const internalRoots = ["_next", "_vercel", "api", "design-preview", "design-system"];
+  const internalRoots = ["_next", "_vercel", "api", "og", "design-preview", "design-system"];
   const prefixes = [...routing.locales, ...internalRoots].join("|");
   return {
     beforeFiles: [
+      // Unknown slug under a dynamic content prefix → static 404 (never a streamed soft-404).
+      ...DYNAMIC_SLUGS.map(({ prefix, slugs }) => ({
+        source: `${prefix}/:slug((?!(?:${slugs.join("|")})$)[^/]+)`,
+        destination: `/${routing.defaultLocale}/gone`,
+      })),
       ...entries()
         .filter((e) => e.external !== e.internal)
         .map((e) => ({ source: e.external, destination: e.internal })),

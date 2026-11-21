@@ -15,7 +15,11 @@
       "deadlines": "2027 obligation",
       "faq": "FAQ",
       "cta": "Open file",
-      "close": "Close menu"
+      "close": "Close menu",
+      "guides": "Guides",
+      "errors": "Error codes",
+      "glossary": "Glossary",
+      "about": "About"
     },
     "footer": {
       "tools": "Tools",
@@ -38,7 +42,9 @@
     "theme": {
       "toLight": "Switch to light theme",
       "toDark": "Switch to dark theme"
-    }
+    },
+    "home": "Home",
+    "breadcrumb": "Breadcrumb"
   },
   "home": {
     "metaTitle": "Open German e-invoices for free – XRechnung and ZUGFeRD",
