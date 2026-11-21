@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { BMF_EINVOICE_URL } from "@/config/site";
@@ -6,6 +6,7 @@ import { LogoMark } from "./logo";
 
 export async function SiteFooter() {
   const t = await getTranslations("common");
+  const german = (await getLocale()) === "de";
   const legal = [
     ["/impressum", "imprint"],
     ["/datenschutz", "privacy"],
@@ -34,9 +35,13 @@ export async function SiteFooter() {
             {(
               [
                 ["/e-rechnung-viewer", t("nav.viewer")],
-                ["/xrechnung-oeffnen", "XRechnung öffnen"],
-                ["/zugferd-oeffnen", "ZUGFeRD öffnen"],
-                ["/xrechnung-in-pdf-umwandeln", "XRechnung in PDF"],
+                ...(german
+                  ? ([
+                      ["/xrechnung-oeffnen", "XRechnung öffnen"],
+                      ["/zugferd-oeffnen", "ZUGFeRD öffnen"],
+                      ["/xrechnung-in-pdf-umwandeln", "XRechnung in PDF"],
+                    ] as const)
+                  : []),
               ] as const
             ).map(([href, label]) => (
               <li key={href}>
@@ -46,25 +51,30 @@ export async function SiteFooter() {
               </li>
             ))}
           </ul>
-          <p className="text-brass mt-8 text-xs font-semibold tracking-[0.12em] uppercase">
-            Wissen
-          </p>
-          <ul className="mt-4 space-y-2.5">
-            {(
-              [
-                ["/ratgeber", t("nav.guides")],
-                ["/fehlercodes", t("nav.errors")],
-                ["/glossar", t("nav.glossary")],
-                ["/ueber-uns", t("nav.about")],
-              ] as const
-            ).map(([href, label]) => (
-              <li key={href}>
-                <Link href={href} className="link-underline">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* German-only content: no English pages exist, so do not link to them from /en. */}
+          {german && (
+            <>
+              <p className="text-brass mt-8 text-xs font-semibold tracking-[0.12em] uppercase">
+                Wissen
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {(
+                  [
+                    ["/ratgeber", t("nav.guides")],
+                    ["/fehlercodes", t("nav.errors")],
+                    ["/glossar", t("nav.glossary")],
+                    ["/ueber-uns", t("nav.about")],
+                  ] as const
+                ).map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="link-underline">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
         <div>
           <p className="text-brass text-xs font-semibold tracking-[0.12em] uppercase">

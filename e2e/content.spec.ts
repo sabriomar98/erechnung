@@ -63,3 +63,31 @@ test("language switch on German-only pages leads to the English home", async ({
     .click();
   await expect(page).toHaveURL(/\/en$/);
 });
+
+test("English pages never link to non-existent English URLs", async ({ page, request }) => {
+  for (const start of ["/en", "/en/e-invoice-viewer", "/en/privacy"]) {
+    await page.goto(start);
+    const hrefs = await page.$$eval("a[href^='/']", (as) => [
+      ...new Set(as.map((a) => a.getAttribute("href")!)),
+    ]);
+    for (const href of hrefs) {
+      if (href.startsWith("/_next") || href.includes("#")) continue;
+      const res = await request.get(href, { maxRedirects: 5 });
+      expect(res.status(), `${start} links to ${href}`).toBeLessThan(400);
+    }
+  }
+});
+
+test("German pages link only to existing URLs", async ({ page, request }) => {
+  for (const start of ["/", "/e-rechnung-viewer", "/ratgeber", "/fehlercodes", "/glossar"]) {
+    await page.goto(start);
+    const hrefs = await page.$$eval("a[href^='/']", (as) => [
+      ...new Set(as.map((a) => a.getAttribute("href")!)),
+    ]);
+    for (const href of hrefs) {
+      if (href.startsWith("/_next") || href.includes("#")) continue;
+      const res = await request.get(href, { maxRedirects: 5 });
+      expect(res.status(), `${start} links to ${href}`).toBeLessThan(400);
+    }
+  }
+});
