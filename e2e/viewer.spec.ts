@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { waitForHydratedFileInput } from "./helpers";
 
 test("home links to the viewer", async ({ page }) => {
   await page.goto("/");
@@ -16,12 +17,14 @@ test("opens the XRechnung sample and shows the amount due", async ({ page }) => 
 
 test("opens a ZUGFeRD PDF uploaded through the file picker", async ({ page }) => {
   await page.goto("/e-rechnung-viewer");
+  await waitForHydratedFileInput(page);
   await page.locator('input[type="file"]').setInputFiles("public/samples/beispiel-zugferd.pdf");
   await expect(page.getByRole("status").filter({ hasText: "PDF" })).toBeVisible();
 });
 
 test("explains that a non-invoice XML is not an e-invoice", async ({ page }) => {
   await page.goto("/e-rechnung-viewer");
+  await waitForHydratedFileInput(page);
   await page.locator('input[type="file"]').setInputFiles({
     name: "x.xml",
     mimeType: "application/xml",

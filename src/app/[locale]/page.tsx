@@ -275,6 +275,50 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </Container>
       </section>
 
+      {/* KNOWLEDGE HUBS (German-only content) */}
+      {locale === "de" && (
+        <section className="border-line border-t">
+          <Container className="py-24">
+            <SectionHeader
+              eyebrow="Wissen"
+              title="Antworten auf die häufigsten Fragen zur E-Rechnung"
+            />
+            <ul className="mt-10 grid gap-4 md:grid-cols-3">
+              {[
+                [
+                  "/ratgeber",
+                  "Ratgeber",
+                  "Pflicht 2027, Kleinunternehmer, Ausnahmen, Empfang – mit amtlichen Quellen.",
+                ],
+                [
+                  "/fehlercodes",
+                  "Fehlercodes",
+                  "BR-DE-15 & Co.: Bedeutung, Ursache und korrigiertes XML.",
+                ],
+                ["/glossar", "Glossar", "XRechnung, ZUGFeRD, EN 16931, Leitweg-ID kurz erklärt."],
+              ].map(([href, title, text]) => (
+                <li key={href}>
+                  <Link
+                    href={href as never}
+                    className="paper spotlight group hover:bg-accent/60 flex h-full flex-col rounded-xl p-6 transition-colors"
+                  >
+                    <span className="text-h3 font-semibold">{title}</span>
+                    <span className="text-muted-foreground mt-2">{text}</span>
+                    <span className="text-primary mt-4 inline-flex items-center gap-1 text-sm font-medium">
+                      Ansehen{" "}
+                      <ArrowRight
+                        className="size-4 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
       {/* FAQ */}
       <section id="faq" className="border-line scroll-mt-24 border-t">
         <Container className="grid gap-10 py-24 lg:grid-cols-[1fr_1.4fr]">

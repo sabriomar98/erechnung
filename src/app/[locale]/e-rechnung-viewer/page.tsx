@@ -4,6 +4,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { ShieldCheck } from "lucide-react";
 import { Accordion } from "@/components/ds/accordion";
 import { Container, Eyebrow, SectionHeader } from "@/components/ds/primitives";
+import { RelatedTopics } from "@/components/site/related-topics";
 import type { Locale } from "@/i18n/routing";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -95,6 +96,37 @@ export default async function ViewerPage({ params }: Props) {
         <SectionHeader title={<span id="faq-h">{t("faqTitle")}</span>} />
         <Accordion items={FAQ.map((n) => ({ q: t(`faq.q${n}`), a: t(`faq.a${n}`) }))} />
       </section>
+      {locale === "de" && (
+        <RelatedTopics
+          items={[
+            {
+              href: "/xrechnung-oeffnen",
+              title: "XRechnung öffnen",
+              description: "Schritt für Schritt – auch Mac und Outlook.",
+            },
+            {
+              href: "/zugferd-oeffnen",
+              title: "ZUGFeRD öffnen",
+              description: "Eingebettetes XML aus dem PDF lesen.",
+            },
+            {
+              href: "/xrechnung-in-pdf-umwandeln",
+              title: "XRechnung in PDF umwandeln",
+              description: "Lesbare PDF-Kopie speichern.",
+            },
+            {
+              href: { pathname: "/ratgeber/[slug]", params: { slug: "e-rechnung-pflicht-2027" } },
+              title: "E-Rechnung Pflicht 2027",
+              description: "Wer muss ab wann E-Rechnungen ausstellen?",
+            },
+            {
+              href: "/fehlercodes",
+              title: "XRechnung Fehlercodes",
+              description: "BR-DE-15 & Co. erklärt.",
+            },
+          ]}
+        />
+      )}
     </Container>
   );
 }
