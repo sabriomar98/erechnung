@@ -7,7 +7,7 @@ Statut : **direction B « Papier & Siegel » appliquée** (choix d'Omar le 18/11
 ### Déploiements
 
 - Projet Vercel `erechnung` (scope perso `sabriomar2021-gmailcoms-projects`), région fonctions `fra1` (`vercel.json`).
-- Production : **https://erechnungslupe.de** (Namecheap → DNS Cloudflare, nuage gris → Vercel). `www` → apex en 308 (corrigé le 21/11/2026), `NEXT_PUBLIC_SITE_URL=https://erechnungslupe.de`. Indexation bloquée (`robots: Disallow`) jusqu'à l'Impressum complet. Propriété Search Console `sc-domain:erechnungslupe.de` vérifiée.
+- Production : **https://erechnungslupe.de** (Namecheap → DNS Cloudflare, nuage gris → Vercel). `www` → apex en 308 (corrigé le 21/11/2026), `NEXT_PUBLIC_SITE_URL=https://erechnungslupe.de`. Indexation **activée** (`NEXT_PUBLIC_ALLOW_INDEXING=true`, 21/11/2026). Sitemap soumis le 21/11 : 4 URLs, 0 erreur. E-mail `kontakt@` : Cloudflare Email Routing → Gmail, envoi via Resend (domaine vérifié, région eu-west-1, DKIM/SPF/DMARC). Propriété Search Console `sc-domain:erechnungslupe.de` vérifiée.
 - Dernière preview (protégée par Vercel Auth) : voir le dernier `vercel deploy` (redesign B).
 - GitHub : pas encore de dépôt distant (`gh` absent) → CI GitHub Actions écrite mais jamais exécutée.
 - Neon : pas encore intégré (nécessaire au Sprint 4 seulement).
