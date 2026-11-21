@@ -3,7 +3,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { Languages } from "lucide-react";
-import { Link, usePathname } from "@/i18n/navigation";
+import NextLink from "next/link";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { isGermanOnly } from "@/i18n/routing";
 
 export function LanguageSwitch() {
@@ -12,12 +13,17 @@ export function LanguageSwitch() {
   const pathname = usePathname();
   const params = useParams();
   const target = locale === "de" ? "en" : "de";
+  // pathname is the internal route key; params cover dynamic segments. German-only pages have
+  // no English twin: send English readers to the English home page instead.
+  // The final URL is computed here: next-intl's <Link locale=…> would emit "/de/…" for the
+  // default locale, which only redirects (308) to the unprefixed canonical URL.
+  const href = getPathname({
+    locale: target,
+    href: (isGermanOnly(pathname) ? "/" : { pathname, params }) as never,
+  });
   return (
-    <Link
-      // pathname is the internal route key; params cover dynamic segments. German-only pages
-      // have no English twin: send English readers to the English home page instead.
-      href={(isGermanOnly(pathname) ? "/" : { pathname, params }) as never}
-      locale={target}
+    <NextLink
+      href={href}
       hrefLang={target}
       className="press hover:bg-accent inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium"
     >
@@ -26,6 +32,6 @@ export function LanguageSwitch() {
         <span className="sr-only">{t("language")}: </span>
         {t("switchTo")}
       </span>
-    </Link>
+    </NextLink>
   );
 }

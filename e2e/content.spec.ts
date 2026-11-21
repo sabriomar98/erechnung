@@ -91,3 +91,29 @@ test("German pages link only to existing URLs", async ({ page, request }) => {
     }
   }
 });
+
+test("language switch links go straight to the canonical URL (no /de redirect)", async ({
+  page,
+  isMobile,
+}) => {
+  const openMenu = async () => {
+    // On phones the switch lives in the full-screen menu.
+    if (isMobile) await page.getByRole("button", { name: /Menü|Menu/ }).click();
+  };
+  await page.goto("/en/e-invoice-viewer");
+  await openMenu();
+  await expect(
+    page
+      .getByRole("link", { name: /Deutsch/ })
+      .filter({ visible: true })
+      .first(),
+  ).toHaveAttribute("href", "/e-rechnung-viewer");
+  await page.goto("/e-rechnung-viewer");
+  await openMenu();
+  await expect(
+    page
+      .getByRole("link", { name: /English/ })
+      .filter({ visible: true })
+      .first(),
+  ).toHaveAttribute("href", "/en/e-invoice-viewer");
+});
