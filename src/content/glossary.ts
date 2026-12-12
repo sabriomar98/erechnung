@@ -108,6 +108,20 @@ export const GLOSSARY: Term[] = [
     link: { href: "/fehlercodes", label: "Fehlercodes" },
   },
   {
+    id: "steuerkategorie",
+    term: "Umsatzsteuerkategorie (BT-151)",
+    short:
+      "Der Code, der je Rechnungsposition angibt, wie die Umsatzsteuer behandelt wird, z. B. S (Regelsteuersatz), Z (0 %), E (befreit) oder AE (Reverse Charge).",
+    link: { href: "/fehlercodes/br-co-04", label: "Fehler BR-CO-04" },
+  },
+  {
+    id: "bt-109",
+    term: "Gesamtbetrag netto (BT-109)",
+    short:
+      "Der Rechnungsbetrag ohne Umsatzsteuer. Er muss der Summe der Positionsbeträge abzüglich Nachlässen und zuzüglich Zuschlägen entsprechen.",
+    link: { href: "/fehlercodes/br-co-13", label: "Fehler BR-CO-13" },
+  },
+  {
     id: "validierung",
     term: "Validierung",
     short:

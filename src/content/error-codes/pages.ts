@@ -487,7 +487,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
 +  <cbc:LineExtensionAmount currencyID="EUR">2179.40</cbc:LineExtensionAmount>`,
       note: "Beispiel: Positionen 1500.00 + 440.00 + 239.40 = 2179.40.",
     },
-    related: ["br-co-16", "br-s-08"],
+    related: ["br-co-16", "br-s-08", "br-co-13"],
     updated: U,
   },
   {
@@ -516,7 +516,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
 +<cbc:PrepaidAmount currencyID="EUR">1000.00</cbc:PrepaidAmount>
 +<cbc:PayableAmount currencyID="EUR">1593.49</cbc:PayableAmount>`,
     },
-    related: ["br-co-10", "br-co-15"],
+    related: ["br-co-10", "br-co-15", "br-co-13"],
     updated: U,
   },
   {
@@ -547,7 +547,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
 +<cbc:TaxInclusiveAmount currencyID="EUR">2593.49</cbc:TaxInclusiveAmount>`,
       note: "2179.40 € + 414.09 € USt (19 %) = 2593.49 €.",
     },
-    related: ["br-s-08", "br-co-16", "br-co-10"],
+    related: ["br-s-08", "br-co-16", "br-co-10", "br-co-17"],
     updated: U,
   },
   {
@@ -579,7 +579,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
   <cbc:TaxableAmount currencyID="EUR">2179.40</cbc:TaxableAmount>
 +  <cbc:TaxAmount currencyID="EUR">414.09</cbc:TaxAmount>`,
     },
-    related: ["br-co-15", "br-de-14"],
+    related: ["br-co-15", "br-de-14", "br-co-04"],
     updated: U,
   },
   {
@@ -615,7 +615,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
   <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
 </cac:TaxCategory>`,
     },
-    related: ["br-de-14", "br-s-08"],
+    related: ["br-de-14", "br-s-08", "br-co-04"],
     updated: U,
   },
   {
@@ -647,6 +647,121 @@ export const ERROR_PAGES: ErrorCodePage[] = [
 </cac:PartyTaxScheme>`,
     },
     related: ["br-de-16"],
+    updated: U,
+  },
+  {
+    slug: "br-co-13",
+    codes: ["BR-CO-13", "BR-CO-11", "BR-CO-12"],
+    title: "Nettosumme (BT-109) stimmt nicht mit den Positionen überein",
+    metaTitle: "BR-CO-13: Nettosumme stimmt nicht – Ursache & Lösung",
+    summary:
+      "Der Gesamtbetrag ohne Umsatzsteuer (BT-109) muss genau der Summe aller Positions-Nettobeträge entsprechen, abzüglich Nachlässen und zuzüglich Zuschlägen auf Dokumentebene. Schon ein Cent Abweichung löst den Fehler aus.",
+    terms: [
+      { id: "BT-106", name: "Sum of Invoice line net amount (Summe der Positionen)" },
+      { id: "BT-107", name: "Sum of allowances on document level (Nachlässe)" },
+      { id: "BT-108", name: "Sum of charges on document level (Zuschläge)" },
+      { id: "BT-109", name: "Invoice total amount without VAT (Gesamtbetrag netto)" },
+    ],
+    causes: [
+      "Das Rechnungsprogramm rundet pro Position anders, als es die Summe bildet (z. B. 3 × 33,33 € ergibt 99,99 €, nicht 100,00 €).",
+      "Ein Rabatt oder Zuschlag auf Dokumentebene wurde im Gesamtbetrag berücksichtigt, aber nicht als Nachlass/Zuschlag (BT-107/BT-108) ausgewiesen.",
+      "Der Betrag wurde von Hand angepasst, nachdem die Positionen erzeugt wurden.",
+    ],
+    fix: [
+      "Rechnen Sie die Positionssummen nach: Summe der Nettobeträge − Nachlässe + Zuschläge muss BT-109 ergeben.",
+      "Weisen Sie Rabatte und Zuschläge auf Dokumentebene als eigene Nachlass-/Zuschlagsangabe aus, statt sie nur im Betrag zu verstecken.",
+      "Lassen Sie das Programm die Summen neu berechnen und erzeugen Sie die Rechnung erneut.",
+    ],
+    xml: {
+      wrong: `<cac:LegalMonetaryTotal>
+  <cbc:LineExtensionAmount currencyID="EUR">99.99</cbc:LineExtensionAmount>
+-  <cbc:TaxExclusiveAmount currencyID="EUR">100.00</cbc:TaxExclusiveAmount>
+  <cbc:TaxInclusiveAmount currencyID="EUR">119.00</cbc:TaxInclusiveAmount>`,
+      fixed: `<cac:LegalMonetaryTotal>
+  <cbc:LineExtensionAmount currencyID="EUR">99.99</cbc:LineExtensionAmount>
++  <cbc:TaxExclusiveAmount currencyID="EUR">99.99</cbc:TaxExclusiveAmount>
+  <cbc:TaxInclusiveAmount currencyID="EUR">118.99</cbc:TaxInclusiveAmount>`,
+      note: "In CII entspricht BT-109 ram:TaxBasisTotalAmount und BT-106 ram:LineTotalAmount.",
+    },
+    related: ["br-co-15", "br-co-16", "br-co-10"],
+    updated: U,
+  },
+  {
+    slug: "br-co-17",
+    codes: ["BR-CO-17"],
+    title: "Umsatzsteuerbetrag passt nicht zu Bemessungsgrundlage und Steuersatz",
+    metaTitle: "BR-CO-17: USt-Betrag falsch berechnet – Lösung",
+    summary:
+      "Der Steuerbetrag je Kategorie (BT-117) muss der Bemessungsgrundlage (BT-116) mal Steuersatz (BT-119) geteilt durch 100 entsprechen, auf zwei Nachkommastellen gerundet.",
+    terms: [
+      { id: "BT-116", name: "VAT category taxable amount (Bemessungsgrundlage)" },
+      { id: "BT-117", name: "VAT category tax amount (Steuerbetrag)" },
+      { id: "BT-119", name: "VAT category rate (Steuersatz)" },
+    ],
+    causes: [
+      "Der Steuersatz wurde als Faktor (0,19) statt als Prozentzahl (19) übertragen.",
+      "Der Steuerbetrag wurde pro Position gerundet und aufsummiert, statt einmal je Kategorie berechnet.",
+      "Bei 0 % Steuer steht trotzdem ein Betrag ungleich 0 im Steuerbetrag.",
+    ],
+    fix: [
+      "Rechnen Sie nach: Bemessungsgrundlage × Steuersatz ÷ 100, gerundet auf zwei Stellen.",
+      "Tragen Sie den Satz in Prozent ein (19, nicht 0.19).",
+      "Berechnen Sie den Steuerbetrag je Steuerkategorie aus der Summe der Bemessungsgrundlagen, nicht aus Einzelpositionen.",
+    ],
+    xml: {
+      wrong: `<cac:TaxSubtotal>
+  <cbc:TaxableAmount currencyID="EUR">250.00</cbc:TaxableAmount>
+-  <cbc:TaxAmount currencyID="EUR">4.75</cbc:TaxAmount>
+  <cac:TaxCategory>
+    <cbc:ID>S</cbc:ID>
+    <cbc:Percent>19</cbc:Percent>`,
+      fixed: `<cac:TaxSubtotal>
+  <cbc:TaxableAmount currencyID="EUR">250.00</cbc:TaxableAmount>
++  <cbc:TaxAmount currencyID="EUR">47.50</cbc:TaxAmount>
+  <cac:TaxCategory>
+    <cbc:ID>S</cbc:ID>
+    <cbc:Percent>19</cbc:Percent>`,
+      note: "In CII: ram:CalculatedAmount (BT-117), ram:BasisAmount (BT-116) und ram:RateApplicablePercent (BT-119).",
+    },
+    related: ["br-co-15", "br-s-08", "br-co-13"],
+    updated: U,
+  },
+  {
+    slug: "br-co-04",
+    codes: ["BR-CO-04", "BR-CO-18"],
+    title: "Umsatzsteuerkategorie je Position oder Steueraufschlüsselung fehlt",
+    metaTitle: "BR-CO-04: USt-Kategorie fehlt – Ursache & Lösung",
+    summary:
+      "Jede Rechnungsposition braucht eine Umsatzsteuerkategorie (BT-151), und die Rechnung mindestens eine Steueraufschlüsselung (BG-23). Fehlt eine davon, ist die Rechnung nicht EN-16931-konform.",
+    terms: [
+      { id: "BT-151", name: "Invoiced item VAT category code (Steuerkategorie der Position)" },
+      { id: "BG-23", name: "VAT breakdown (Steueraufschlüsselung)" },
+    ],
+    causes: [
+      "Eine Position (z. B. Versandkosten oder Rabattzeile) wurde ohne Steuerkategorie exportiert.",
+      "Das Programm lässt die Steueraufschlüsselung weg, wenn der Gesamtsteuerbetrag 0 € beträgt.",
+      "Das Steuerschema „VAT“ fehlt im Element, sodass die Kategorie nicht erkannt wird.",
+    ],
+    fix: [
+      "Weisen Sie jeder Position eine Steuerkategorie zu (S = Regelsteuersatz, Z = 0 %, E = befreit, AE = Reverse Charge).",
+      "Stellen Sie sicher, dass die Rechnung mindestens eine Steueraufschlüsselung enthält – auch bei 0 % Steuer.",
+      "Prüfen Sie, dass das Steuerschema „VAT“ angegeben ist.",
+    ],
+    xml: {
+      wrong: `<cac:Item>
+  <cbc:Name>Beratung</cbc:Name>
+-  <!-- ClassifiedTaxCategory fehlt -->
+</cac:Item>`,
+      fixed: `<cac:Item>
+  <cbc:Name>Beratung</cbc:Name>
++  <cac:ClassifiedTaxCategory>
++    <cbc:ID>S</cbc:ID>
++    <cbc:Percent>19</cbc:Percent>
++    <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
++  </cac:ClassifiedTaxCategory>
+</cac:Item>`,
+    },
+    related: ["br-s-08", "br-e-10", "br-co-17"],
     updated: U,
   },
 ];

@@ -133,6 +133,10 @@ export const TOOL_PAGES: ToolPage[] = [
               <p>
                 Meldet ein Prüfprogramm Codes wie BR-DE-15, finden Sie die Erklärung im{" "}
                 <NextLink href="/fehlercodes">Verzeichnis der XRechnung-Fehlercodes</NextLink>.
+                Häufig sind <NextLink href="/fehlercodes/br-co-13">BR-CO-13</NextLink> (Nettosumme
+                stimmt nicht), <NextLink href="/fehlercodes/br-co-17">BR-CO-17</NextLink>{" "}
+                (Steuerbetrag falsch) und <NextLink href="/fehlercodes/br-co-04">BR-CO-04</NextLink>{" "}
+                (Steuerkategorie fehlt).
               </p>
             </Callout>
           </>
