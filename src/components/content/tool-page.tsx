@@ -11,6 +11,8 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { RelatedTopics } from "@/components/site/related-topics";
 import { Viewer } from "@/components/viewer/viewer";
+import { Validator } from "@/components/validator/validator";
+import { ERROR_PAGES } from "@/content/error-codes/pages";
 import { formatDate } from "@/lib/einvoice/format";
 import { Prose } from "./prose";
 
@@ -18,6 +20,10 @@ import { Prose } from "./prose";
 export async function ToolPageView({ tool: t, locale }: { tool: Tool; locale: Locale }) {
   const messages = await getMessages({ locale });
   const url = absoluteUrl(locale, t.route);
+  // Rule id (upper case) -> slug of our explanation page; lets the validator link each finding.
+  const explained = Object.fromEntries(
+    ERROR_PAGES.flatMap((p) => p.codes.map((c) => [c.toUpperCase(), p.slug] as const)),
+  );
   return (
     <Container className="py-10 sm:py-14">
       <JsonLd
@@ -68,9 +74,13 @@ export async function ToolPageView({ tool: t, locale }: { tool: Tool; locale: Lo
         </p>
       </div>
       <div className="mt-8">
-        <NextIntlClientProvider messages={{ common: messages.common, viewer: messages.viewer }}>
-          <Viewer />
-        </NextIntlClientProvider>
+        {t.route === "/xrechnung-validator" ? (
+          <Validator explained={explained} />
+        ) : (
+          <NextIntlClientProvider messages={{ common: messages.common, viewer: messages.viewer }}>
+            <Viewer />
+          </NextIntlClientProvider>
+        )}
       </div>
 
       <div className="no-print mt-20 grid gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">

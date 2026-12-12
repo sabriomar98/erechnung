@@ -5,3 +5,4 @@ public/rules
 rules-src
 package-lock.json
 test/fixtures
+public/validator

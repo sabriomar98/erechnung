@@ -40,6 +40,7 @@ export async function SiteFooter() {
                       ["/xrechnung-oeffnen", "XRechnung öffnen"],
                       ["/zugferd-oeffnen", "ZUGFeRD öffnen"],
                       ["/xrechnung-in-pdf-umwandeln", "XRechnung in PDF"],
+                      ["/xrechnung-validator", "XRechnung prüfen"],
                     ] as const)
                   : []),
               ] as const

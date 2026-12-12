@@ -5,7 +5,11 @@ import type { Guide } from "@/content/guides/types";
 
 /** Tool landing pages reuse the Guide shape (content below the embedded viewer). */
 export type ToolPage = Omit<Guide, "takeaways" | "cta"> & {
-  route: "/xrechnung-oeffnen" | "/zugferd-oeffnen" | "/xrechnung-in-pdf-umwandeln";
+  route:
+    | "/xrechnung-oeffnen"
+    | "/zugferd-oeffnen"
+    | "/xrechnung-in-pdf-umwandeln"
+    | "/xrechnung-validator";
 };
 
 export const TOOL_PAGES: ToolPage[] = [
@@ -427,6 +431,166 @@ export const TOOL_PAGES: ToolPage[] = [
         href: { pathname: "/ratgeber/[slug]", params: { slug: "ist-pdf-eine-e-rechnung" } },
         title: "Ist eine PDF eine E-Rechnung?",
         description: "Der Unterschied erklärt.",
+      },
+    ],
+  },
+  {
+    route: "/xrechnung-validator",
+    slug: "xrechnung-validator",
+    keyword: "xrechnung validator",
+    title: "XRechnung Validator: kostenlos prüfen, ohne Upload",
+    description:
+      "XRechnung online prüfen: XML-Datei in den Validator ziehen, Fehler und Warnungen nach den offiziellen KoSIT-Regeln sehen. Kostenlos, ohne Upload, mit Lösungen.",
+    h1: "XRechnung Validator: E-Rechnung kostenlos prüfen",
+    summary:
+      "Mit dem Validator prüfen Sie eine XRechnung oder E-Rechnung im XML-Format nach den offiziellen KoSIT-Regeln: Datei in das Feld ziehen, Fehler und Warnungen mit Erklärung und Lösung sehen – direkt im Browser, ohne Upload.",
+    lead: (
+      <p>
+        <strong>
+          Mit diesem Validator prüfen Sie eine XRechnung nach den offiziellen KoSIT-Regeln:
+          XML-Datei in das Feld ziehen, und Sie sehen sofort, ob sie fehlerfrei ist – mit Regelcode,
+          Text und Fundstelle für jeden Fund.
+        </strong>{" "}
+        Die Prüfung läuft vollständig in Ihrem Browser. Für viele Codes führt ein Link zur Erklärung
+        mit korrigiertem XML.
+      </p>
+    ),
+    published: "2026-12-12",
+    updated: "2026-12-12",
+    sections: [
+      {
+        id: "anleitung",
+        title: "Wie prüfe ich eine XRechnung?",
+        body: (
+          <ol>
+            <li>Speichern Sie die XML-Datei auf Ihrem Rechner (UBL oder CII).</li>
+            <li>Ziehen Sie sie in das Feld oben oder wählen Sie „Datei auswählen“.</li>
+            <li>
+              Der Validator erkennt Format und Profil aus der Spezifikationskennung (BT-24) und
+              prüft Struktur und Regeln.
+            </li>
+            <li>
+              Öffnen Sie bei einem Fund die Erklärung, korrigieren Sie die Rechnung im
+              Rechnungsprogramm und prüfen Sie erneut.
+            </li>
+          </ol>
+        ),
+      },
+      {
+        id: "pruefung",
+        title: "Was prüft der Validator genau?",
+        body: (
+          <DataTable
+            caption="Prüfstufen"
+            head={["Stufe", "Was wird geprüft"]}
+            rows={[
+              [
+                "1. Wohlgeformtheit",
+                "Ist die Datei gültiges XML (Tags geschlossen, Zeichen korrekt)?",
+              ],
+              [
+                "2. Profil",
+                "Welche Spezifikation nennt BT-24: XRechnung 3.0 (Standard, Extension, CVD) oder reine EN 16931?",
+              ],
+              ["3. XML-Schema (XSD)", "Stimmt die Struktur mit UBL 2.1 bzw. CII D16B überein?"],
+              [
+                "4. EN-16931-Regeln",
+                "Die europäischen Schematron-Regeln, z. B. Summen, Steuerkategorien, Pflichtfelder (BR-…).",
+              ],
+              [
+                "5. XRechnung-Regeln",
+                "Die deutschen Zusatzregeln, z. B. Käuferreferenz und Verkäuferkontakt (BR-DE-…).",
+              ],
+            ]}
+          />
+        ),
+      },
+      {
+        id: "ergebnis",
+        title: "Fehler, Warnung, Hinweis: Was ist der Unterschied?",
+        body: (
+          <>
+            <p>
+              Ein <strong>Fehler</strong> bedeutet, dass die Rechnung nicht regelkonform ist; Ihr
+              Empfänger kann sie zurückweisen. Eine <strong>Warnung</strong> zeigt eine
+              Auffälligkeit, die Sie prüfen sollten, die aber nicht zwingend zur Ablehnung führt.
+              Ein <strong>Hinweis</strong> ist rein informativ.
+            </p>
+            <p>
+              Welche Stufe ein Code hat, legt die offizielle Prüfkonfiguration fest und hängt
+              teilweise vom Profil ab. Bei einer XRechnung mit Extension werden etwa einige
+              Codelisten-Regeln nur als Hinweis gewertet. Der Validator übernimmt diese Einstufung
+              unverändert.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "verbindlich",
+        title: "Ist das Prüfergebnis verbindlich?",
+        body: (
+          <>
+            <p>
+              Der Validator nutzt die Prüfregeln und Schemas der offiziellen KoSIT-Konfiguration für
+              XRechnung 3.0.2. Er ersetzt keine amtliche Bescheinigung, und Ihr Empfänger kann
+              zusätzliche eigene Anforderungen stellen, zum Beispiel an Pflichtfelder oder den
+              Übertragungsweg.
+            </p>
+            <Callout type="info" title="Ihre Daten bleiben bei Ihnen">
+              <p>
+                Datei und Ergebnis werden ausschließlich in Ihrem Browser verarbeitet. Es gibt
+                keinen Upload und keine Speicherung auf einem Server.
+              </p>
+            </Callout>
+          </>
+        ),
+      },
+    ],
+    faq: [
+      {
+        q: "Wie kann ich eine XRechnung kostenlos validieren?",
+        a: "Ziehen Sie die XML-Datei in das Feld des Validators. Er prüft Struktur und Regeln nach der offiziellen KoSIT-Konfiguration und zeigt Fehler, Warnungen und Hinweise an – kostenlos und ohne Anmeldung.",
+      },
+      {
+        q: "Wird meine Rechnung hochgeladen?",
+        a: "Nein. Die Prüfung läuft vollständig im Browser. Die Datei verlässt Ihr Gerät nicht.",
+      },
+      {
+        q: "Kann ich auch ZUGFeRD-Rechnungen prüfen?",
+        a: "Der Validator prüft XML-Dateien mit der Kennung der XRechnung 3.0 oder der reinen EN 16931. Für eine ZUGFeRD-PDF extrahieren Sie zuerst das XML; ZUGFeRD-Profile ohne diese Kennung gehören nicht zu den unterstützten Profilen.",
+      },
+      {
+        q: "Was bedeutet ein Fehler wie BR-DE-15?",
+        a: "Jeder Code entspricht einer Regel der offiziellen Prüfkonfiguration. Zu vielen Codes finden Sie im Fehlercode-Verzeichnis die Ursache, die Lösung und ein korrigiertes XML-Beispiel.",
+      },
+    ],
+    sources: [
+      SRC.kositXr,
+      {
+        label: "KoSIT: Validator-Konfiguration XRechnung (GitHub)",
+        url: "https://github.com/itplr-kosit/validator-configuration-xrechnung",
+      },
+    ],
+    related: [
+      {
+        href: "/fehlercodes",
+        title: "XRechnung Fehlercodes",
+        description: "Ursache, Lösung und korrigiertes XML je Code.",
+      },
+      {
+        href: "/xrechnung-oeffnen",
+        title: "XRechnung öffnen",
+        description: "Die Rechnung lesbar anzeigen.",
+      },
+      {
+        href: { pathname: "/ratgeber/[slug]", params: { slug: "leitweg-id" } },
+        title: "Leitweg-ID erklärt",
+        description: "Aufbau, Beispiel, Fundort.",
+      },
+      {
+        href: { pathname: "/ratgeber/[slug]", params: { slug: "xrechnung-vs-zugferd" } },
+        title: "XRechnung vs. ZUGFeRD",
+        description: "Die Formate im Vergleich.",
       },
     ],
   },

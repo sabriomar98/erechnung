@@ -234,6 +234,9 @@ const licenseList = (
     <li>Prüfregeln EN 16931: CEN / ConnectingEurope eInvoicing-EN16931 (EUPL 1.2)</li>
     <li>SaxonJS 2.7: © Saxonica Ltd, Saxonica Public License 1.0, unverändert weitergegeben</li>
     <li>libxml2 (via xmllint-wasm): MIT License</li>
+    <li>
+      UBL 2.1 XML Schema: © OASIS; CII D16B XML Schema: © UN/CEFACT (Prüfung auf Strukturebene)
+    </li>
     <li>@e-invoice-eu/core: © Guido Flohr, WTFPL</li>
     <li>pdf-lib: MIT License; fast-xml-parser: MIT License; @xmldom/xmldom: MIT License</li>
     <li>Next.js, React, Tailwind CSS, lucide: MIT/ISC License</li>

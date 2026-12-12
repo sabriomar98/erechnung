@@ -1,0 +1,227 @@
+{
+ "source": "KoSIT validator-configuration-xrechnung v2026-08-31 (XRechnung 3.0.2)",
+ "xsd": {
+  "ubl-invoice": {
+   "base": "xsd/ubl/2.1/xsd",
+   "main": "maindoc/UBL-Invoice-2.1.xsd",
+   "preload": [
+    "common/CCTS_CCT_SchemaModule-2.1.xsd",
+    "common/UBL-CommonAggregateComponents-2.1.xsd",
+    "common/UBL-CommonBasicComponents-2.1.xsd",
+    "common/UBL-CommonExtensionComponents-2.1.xsd",
+    "common/UBL-CommonSignatureComponents-2.1.xsd",
+    "common/UBL-CoreComponentParameters-2.1.xsd",
+    "common/UBL-ExtensionContentDataType-2.1.xsd",
+    "common/UBL-QualifiedDataTypes-2.1.xsd",
+    "common/UBL-SignatureAggregateComponents-2.1.xsd",
+    "common/UBL-SignatureBasicComponents-2.1.xsd",
+    "common/UBL-UnqualifiedDataTypes-2.1.xsd",
+    "common/UBL-XAdESv132-2.1.xsd",
+    "common/UBL-XAdESv141-2.1.xsd",
+    "common/UBL-xmldsig-core-schema-2.1.xsd"
+   ]
+  },
+  "ubl-creditnote": {
+   "base": "xsd/ubl/2.1/xsd",
+   "main": "maindoc/UBL-CreditNote-2.1.xsd",
+   "preload": [
+    "common/CCTS_CCT_SchemaModule-2.1.xsd",
+    "common/UBL-CommonAggregateComponents-2.1.xsd",
+    "common/UBL-CommonBasicComponents-2.1.xsd",
+    "common/UBL-CommonExtensionComponents-2.1.xsd",
+    "common/UBL-CommonSignatureComponents-2.1.xsd",
+    "common/UBL-CoreComponentParameters-2.1.xsd",
+    "common/UBL-ExtensionContentDataType-2.1.xsd",
+    "common/UBL-QualifiedDataTypes-2.1.xsd",
+    "common/UBL-SignatureAggregateComponents-2.1.xsd",
+    "common/UBL-SignatureBasicComponents-2.1.xsd",
+    "common/UBL-UnqualifiedDataTypes-2.1.xsd",
+    "common/UBL-XAdESv132-2.1.xsd",
+    "common/UBL-XAdESv141-2.1.xsd",
+    "common/UBL-xmldsig-core-schema-2.1.xsd"
+   ]
+  },
+  "cii": {
+   "base": "xsd/cii/16b",
+   "main": "xsd/CrossIndustryInvoice_100pD16B.xsd",
+   "preload": [
+    "xsd/CrossIndustryInvoice_QualifiedDataType_100pD16B.xsd",
+    "xsd/CrossIndustryInvoice_ReusableAggregateBusinessInformationEntity_100pD16B.xsd",
+    "xsd/CrossIndustryInvoice_UnqualifiedDataType_100pD16B.xsd"
+   ]
+  }
+ },
+ "scenarios": [
+  {
+   "name": "EN16931 XRechnung (UBL Invoice)",
+   "kind": "ubl-invoice",
+   "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+   "sefs": [
+    "EN16931-UBL-validation.sef.json",
+    "XRechnung-UBL-validation.sef.json"
+   ],
+   "levels": {
+    "BR-CL-23": "warning",
+    "BR-CL-21": "warning",
+    "UBL-CR-646": "error"
+   }
+  },
+  {
+   "name": "EN16931 XRechnung Extension (UBL Invoice)",
+   "kind": "ubl-invoice",
+   "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0",
+   "sefs": [
+    "EN16931-UBL-validation.sef.json",
+    "XRechnung-UBL-validation.sef.json"
+   ],
+   "levels": {
+    "BR-CL-21": "information",
+    "BR-CL-23": "warning",
+    "BR-CL-24": "information",
+    "BR-CL-10": "information",
+    "BR-CL-11": "information",
+    "BR-CL-25": "information",
+    "BR-CL-26": "information",
+    "BR-CO-16": "information",
+    "UBL-CR-470": "information",
+    "UBL-CR-646": "information"
+   }
+  },
+  {
+   "name": "EN16931 XRechnung CVD (UBL Invoice)",
+   "kind": "ubl-invoice",
+   "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9",
+   "sefs": [
+    "EN16931-UBL-validation.sef.json",
+    "XRechnung-UBL-validation.sef.json"
+   ],
+   "levels": {
+    "BR-CL-13": "information",
+    "BR-CL-23": "warning",
+    "BR-CL-21": "warning",
+    "UBL-CR-646": "error"
+   }
+  },
+  {
+   "name": "EN16931 XRechnung (UBL CreditNote)",
+   "kind": "ubl-creditnote",
+   "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+   "sefs": [
+    "EN16931-UBL-validation.sef.json",
+    "XRechnung-UBL-validation.sef.json"
+   ],
+   "levels": {
+    "BR-CL-23": "warning",
+    "BR-CL-21": "warning"
+   }
+  },
+  {
+   "name": "EN16931 XRechnung CVD (UBL CreditNote)",
+   "kind": "ubl-creditnote",
+   "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9",
+   "sefs": [
+    "EN16931-UBL-validation.sef.json",
+    "XRechnung-UBL-validation.sef.json"
+   ],
+   "levels": {
+    "BR-CL-13": "information",
+    "BR-CL-23": "warning",
+    "BR-CL-21": "warning",
+    "UBL-CR-646": "error"
+   }
+  },
+  {
+   "name": "EN16931 XRechnung (CII)",
+   "kind": "cii",
+   "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+   "sefs": [
+    "EN16931-CII-validation.sef.json",
+    "XRechnung-CII-validation.sef.json"
+   ],
+   "levels": {
+    "BR-CL-23": "warning",
+    "BR-CL-21": "warning",
+    "CII-SR-452": "error",
+    "CII-SR-453": "error",
+    "CII-SR-454": "error",
+    "CII-SR-465": "error",
+    "CII-SR-466": "error",
+    "CII-SR-475": "information",
+    "CII-SR-476": "information"
+   }
+  },
+  {
+   "name": "EN16931 XRechnung Extension (CII)",
+   "kind": "cii",
+   "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0",
+   "sefs": [
+    "EN16931-CII-validation.sef.json",
+    "XRechnung-CII-validation.sef.json"
+   ],
+   "levels": {
+    "BR-CL-23": "warning",
+    "BR-CL-21": "information",
+    "BR-CL-11": "information",
+    "BR-CL-10": "information",
+    "BR-CL-24": "information",
+    "BR-CL-25": "information",
+    "BR-CL-26": "information",
+    "CII-SR-452": "error",
+    "CII-SR-453": "error",
+    "CII-SR-454": "error",
+    "CII-SR-465": "error",
+    "CII-SR-466": "error",
+    "CII-SR-475": "information",
+    "CII-SR-476": "information"
+   }
+  },
+  {
+   "name": "EN16931 XRechnung CVD (CII)",
+   "kind": "cii",
+   "customizationId": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9",
+   "sefs": [
+    "EN16931-CII-validation.sef.json",
+    "XRechnung-CII-validation.sef.json"
+   ],
+   "levels": {
+    "BR-CL-13": "information",
+    "BR-CL-23": "warning",
+    "BR-CL-21": "warning",
+    "CII-SR-452": "error",
+    "CII-SR-453": "error",
+    "CII-SR-454": "error",
+    "CII-SR-465": "error",
+    "CII-SR-466": "error",
+    "CII-SR-475": "information",
+    "CII-SR-476": "information"
+   }
+  },
+  {
+   "name": "EN16931 (UBL Invoice)",
+   "kind": "ubl-invoice",
+   "customizationId": "urn:cen.eu:en16931:2017",
+   "sefs": [
+    "EN16931-UBL-validation.sef.json"
+   ],
+   "levels": {}
+  },
+  {
+   "name": "EN16931 (UBL CreditNote)",
+   "kind": "ubl-creditnote",
+   "customizationId": "urn:cen.eu:en16931:2017",
+   "sefs": [
+    "EN16931-UBL-validation.sef.json"
+   ],
+   "levels": {}
+  },
+  {
+   "name": "EN16931 (CII)",
+   "kind": "cii",
+   "customizationId": "urn:cen.eu:en16931:2017",
+   "sefs": [
+    "EN16931-CII-validation.sef.json"
+   ],
+   "levels": {}
+  }
+ ]
+}

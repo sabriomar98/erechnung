@@ -19,8 +19,8 @@ zugferd rechnung öffnen kostenlos,zugferd-viewer,tool,/zugferd-oeffnen,2,publis
 xrechnung in pdf umwandeln,pdf-export,tool,/xrechnung-in-pdf-umwandeln,1,published
 xml rechnung in pdf umwandeln,pdf-export,tool,/xrechnung-in-pdf-umwandeln,1,published (secondary)
 xrechnung in pdf umwandeln kostenlos,pdf-export,tool,/xrechnung-in-pdf-umwandeln,2,published (secondary)
-xrechnung validator,validator,tool,/xrechnung-validator,1,planned (Sprint 2 - tool not built yet)
-xrechnung prüfen,validator,tool,/xrechnung-validator,1,planned (Sprint 2)
+xrechnung validator,validator,tool,/xrechnung-validator,1,published
+xrechnung prüfen,validator,tool,/xrechnung-validator,1,published (secondary)
 e-rechnung prüfen,validator,tool,/e-rechnung-pruefen,1,planned (Sprint 2)
 zugferd validator,validator,tool,/zugferd-validator,2,planned (Sprint 2 - needs FeRD rules licence check)
 e rechnung erstellen kostenlos,generator,tool,/e-rechnung-erstellen,1,planned (Sprint 3)
