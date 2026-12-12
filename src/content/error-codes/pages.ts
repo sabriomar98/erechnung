@@ -230,7 +230,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
 </cac:PostalAddress>`,
       note: "In CII: ram:PostalTradeAddress mit ram:PostcodeCode und ram:CityName.",
     },
-    related: ["br-de-2", "br-de-15"],
+    related: ["br-de-2", "br-de-15", "br-cl-14"],
     updated: U,
   },
   {
@@ -458,7 +458,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
     <cac:PartyName><cbc:Name>Stadtverwaltung Musterstadt</cbc:Name></cac:PartyName>`,
       note: 'In CII: ram:BuyerTradeParty/ram:URIUniversalCommunication/ram:URIID mit schemeID="EM".',
     },
-    related: ["br-de-15", "br-de-2"],
+    related: ["br-de-15", "br-de-2", "peppol-en16931-r001"],
     updated: U,
   },
   {
@@ -579,7 +579,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
   <cbc:TaxableAmount currencyID="EUR">2179.40</cbc:TaxableAmount>
 +  <cbc:TaxAmount currencyID="EUR">414.09</cbc:TaxAmount>`,
     },
-    related: ["br-co-15", "br-de-14", "br-co-04"],
+    related: ["br-co-15", "br-de-14", "br-co-04", "br-s-01"],
     updated: U,
   },
   {
@@ -615,7 +615,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
   <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
 </cac:TaxCategory>`,
     },
-    related: ["br-de-14", "br-s-08", "br-co-04"],
+    related: ["br-de-14", "br-s-08", "br-co-04", "br-s-01"],
     updated: U,
   },
   {
@@ -646,7 +646,7 @@ export const ERROR_PAGES: ErrorCodePage[] = [
   <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
 </cac:PartyTaxScheme>`,
     },
-    related: ["br-de-16"],
+    related: ["br-de-16", "br-co-26", "br-cl-14"],
     updated: U,
   },
   {
@@ -761,7 +761,186 @@ export const ERROR_PAGES: ErrorCodePage[] = [
 +  </cac:ClassifiedTaxCategory>
 </cac:Item>`,
     },
-    related: ["br-s-08", "br-e-10", "br-co-17"],
+    related: ["br-s-08", "br-e-10", "br-co-17", "br-cl-23"],
+    updated: U,
+  },
+  {
+    slug: "br-cl-23",
+    codes: ["BR-CL-23"],
+    title: "Ungültige Mengeneinheit (unitCode)",
+    metaTitle: "BR-CL-23: Ungültige Mengeneinheit – Lösung",
+    summary:
+      "Die Mengeneinheit einer Position (BT-130) muss ein Code aus der UN/ECE-Empfehlung 20 sein, zum Beispiel C62 oder HUR. Freitext wie „Stk“ oder „Std.“ ist nicht erlaubt.",
+    terms: [{ id: "BT-130", name: "Invoiced quantity unit of measure code (Mengeneinheit)" }],
+    causes: [
+      "Das Rechnungsprogramm schreibt die Einheit aus dem Artikelstamm unverändert (z. B. „Stk“, „Std“, „St.“) statt eines Codes.",
+      "Die Einheit wurde klein geschrieben oder mit Leerzeichen eingetragen.",
+      "Eine frei definierte Einheit (z. B. „Pauschale“) hat keinen Code zugeordnet.",
+    ],
+    fix: [
+      "Ordnen Sie jeder Einheit im Rechnungsprogramm den passenden UN/ECE-Code zu: Stück C62 (oder H87), Stunde HUR, Tag DAY, Kilogramm KGM, Meter MTR, Liter LTR.",
+      "Für Pauschalen und sonstige Leistungen ohne eigene Einheit nutzen Sie C62 („Einheit“).",
+      "Erzeugen Sie die Rechnung neu und prüfen Sie sie erneut.",
+    ],
+    xml: {
+      wrong: `<cac:InvoiceLine>
+  <cbc:ID>1</cbc:ID>
+-  <cbc:InvoicedQuantity unitCode="Stk">10</cbc:InvoicedQuantity>
+</cac:InvoiceLine>`,
+      fixed: `<cac:InvoiceLine>
+  <cbc:ID>1</cbc:ID>
++  <cbc:InvoicedQuantity unitCode="C62">10</cbc:InvoicedQuantity>
+</cac:InvoiceLine>`,
+      note: "In CII steht die Einheit im Attribut unitCode von ram:BilledQuantity.",
+    },
+    related: ["br-co-04", "br-co-13"],
+    updated: U,
+  },
+  {
+    slug: "br-cl-14",
+    codes: ["BR-CL-14", "BR-CL-04", "BR-CL-03"],
+    title: "Ungültiger Länder- oder Währungscode",
+    metaTitle: "BR-CL-14: Ungültiger Ländercode – Lösung",
+    summary:
+      "Länder müssen als zweistelliger ISO-3166-1-Code angegeben werden (DE, AT, FR), Währungen als dreistelliger ISO-4217-Code (EUR, CHF). „Deutschland“, „D“, „DEU“ oder „€“ sind ungültig.",
+    terms: [
+      { id: "BT-40", name: "Seller country code (Land des Verkäufers)" },
+      { id: "BT-55", name: "Buyer country code (Land des Käufers)" },
+      { id: "BT-5", name: "Invoice currency code (Währung)" },
+    ],
+    causes: [
+      "Im Kundenstamm steht der Ländername oder ein Kfz-Kennzeichen („D“) statt des ISO-Codes.",
+      "Es wurde der dreistellige Code „DEU“ verwendet; verlangt ist der zweistellige „DE“.",
+      "Als Währung wurde das Symbol „€“ statt „EUR“ übertragen.",
+    ],
+    fix: [
+      "Hinterlegen Sie beim Verkäufer und Käufer den zweistelligen Ländercode in Großbuchstaben.",
+      "Setzen Sie die Währung auf den dreistelligen Code, in Deutschland also EUR.",
+      "Prüfen Sie auch Lieferadressen: Auch dort gilt der Zwei-Buchstaben-Code.",
+    ],
+    xml: {
+      wrong: `<cac:PostalAddress>
+  <cbc:CityName>Berlin</cbc:CityName>
+  <cac:Country>
+-    <cbc:IdentificationCode>Deutschland</cbc:IdentificationCode>
+  </cac:Country>
+</cac:PostalAddress>`,
+      fixed: `<cac:PostalAddress>
+  <cbc:CityName>Berlin</cbc:CityName>
+  <cac:Country>
++    <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+  </cac:Country>
+</cac:PostalAddress>`,
+      note: "Die Währung steht in UBL in cbc:DocumentCurrencyCode, in CII in ram:InvoiceCurrencyCode.",
+    },
+    related: ["br-co-09", "br-de-3"],
+    updated: U,
+  },
+  {
+    slug: "br-co-26",
+    codes: ["BR-CO-26"],
+    title: "Keine Kennung des Verkäufers",
+    metaTitle: "BR-CO-26: Verkäuferkennung fehlt – Lösung",
+    summary:
+      "Damit der Empfänger den Verkäufer automatisch zuordnen kann, muss mindestens eine Kennung vorhanden sein: die Verkäuferkennung (BT-29), die Registerkennung (BT-30) oder die USt-IdNr. (BT-31).",
+    terms: [
+      { id: "BT-29", name: "Seller identifier (Verkäuferkennung)" },
+      { id: "BT-30", name: "Seller legal registration identifier (Registerkennung)" },
+      { id: "BT-31", name: "Seller VAT identifier (USt-IdNr.)" },
+    ],
+    causes: [
+      "Im Stammdatensatz des Verkäufers sind USt-IdNr. und Handelsregisternummer leer.",
+      "Die USt-IdNr. wurde exportiert, aber ohne das Steuerschema „VAT“.",
+      "Es wurde nur die Steuernummer übertragen; sie zählt hier nicht.",
+    ],
+    fix: [
+      "Hinterlegen Sie Ihre USt-IdNr. (DE + 9 Ziffern) im Rechnungsprogramm.",
+      "Alternativ tragen Sie eine Registerkennung ein, etwa die Handelsregisternummer.",
+      "Stellen Sie sicher, dass die USt-IdNr. mit dem Steuerschema „VAT“ ausgegeben wird.",
+    ],
+    xml: {
+      wrong: `<cac:AccountingSupplierParty>
+  <cac:Party>
+-    <!-- keine USt-IdNr., keine Registerkennung -->
+    <cac:PartyLegalEntity>
+      <cbc:RegistrationName>Muster GmbH</cbc:RegistrationName>`,
+      fixed: `<cac:AccountingSupplierParty>
+  <cac:Party>
++    <cac:PartyTaxScheme>
++      <cbc:CompanyID>DE123456789</cbc:CompanyID>
++      <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
++    </cac:PartyTaxScheme>
+    <cac:PartyLegalEntity>
+      <cbc:RegistrationName>Muster GmbH</cbc:RegistrationName>`,
+    },
+    related: ["br-co-09", "br-s-08"],
+    updated: U,
+  },
+  {
+    slug: "peppol-en16931-r001",
+    codes: ["PEPPOL-EN16931-R001"],
+    title: "Prozesskennung (ProfileID) fehlt",
+    metaTitle: "PEPPOL-EN16931-R001: Prozesskennung fehlt",
+    summary:
+      "Die Rechnung enthält keine Geschäftsprozesskennung (BT-23). Bei Peppol BIS Billing 3.0 und in der XRechnung steht dort ein fester Wert im Element ProfileID.",
+    terms: [{ id: "BT-23", name: "Business process type (Geschäftsprozess)" }],
+    causes: [
+      "Das Rechnungsprogramm erzeugt eine reine EN-16931-Rechnung ohne die Peppol-Angaben.",
+      "Das Element wurde beim Anpassen der Vorlage entfernt oder leer gelassen.",
+    ],
+    fix: [
+      "Tragen Sie die Prozesskennung ein: urn:fdc:peppol.eu:2017:poacc:billing:01:1.0.",
+      "Prüfen Sie, ob Ihr Programm ein Peppol- oder XRechnung-Profil anbietet, und wählen Sie dieses.",
+      "Erzeugen Sie die Rechnung neu.",
+    ],
+    xml: {
+      wrong: `<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
+-<!-- ProfileID fehlt -->
+<cbc:ID>RE-2026-0042</cbc:ID>`,
+      fixed: `<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
++<cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+<cbc:ID>RE-2026-0042</cbc:ID>`,
+      note: "In CII steht der Wert in ram:BusinessProcessSpecifiedDocumentContextParameter/ram:ID.",
+    },
+    related: ["br-de-21", "peppol-en16931-r010"],
+    updated: U,
+  },
+  {
+    slug: "br-s-01",
+    codes: ["BR-S-01", "BR-S-02", "BR-S-05"],
+    title: "Regelsteuersatz (Kategorie S) falsch oder unvollständig",
+    metaTitle: "BR-S-01 / BR-S-05: Kategorie S falsch – Lösung",
+    summary:
+      "Positionen mit der Steuerkategorie S (Regelsteuersatz) brauchen einen Steuersatz größer als 0, eine passende Zeile in der Steueraufschlüsselung und eine Steuerkennung des Verkäufers.",
+    terms: [
+      { id: "BT-151", name: "Invoiced item VAT category code (Kategorie der Position)" },
+      { id: "BT-152", name: "Invoiced item VAT rate (Steuersatz der Position)" },
+      { id: "BT-118", name: "VAT category code (Kategorie der Aufschlüsselung)" },
+    ],
+    causes: [
+      "Eine Position steht auf Kategorie S, hat aber den Steuersatz 0 (BR-S-05) – dann gehört sie in die Kategorie Z oder E.",
+      "Die Steueraufschlüsselung enthält keine Zeile mit Kategorie S, obwohl Positionen sie nutzen (BR-S-01).",
+      "Die USt-IdNr. oder Steuerkennung des Verkäufers fehlt (BR-S-02).",
+    ],
+    fix: [
+      "Positionen ohne Steuer auf Z (0 %) oder E (befreit) umstellen; S ist nur für Sätze über 0 %.",
+      "Je verwendeter Kategorie genau eine Zeile in der Steueraufschlüsselung ausgeben.",
+      "USt-IdNr. des Verkäufers (BT-31) hinterlegen.",
+    ],
+    xml: {
+      wrong: `<cac:ClassifiedTaxCategory>
+  <cbc:ID>S</cbc:ID>
+-  <cbc:Percent>0</cbc:Percent>
+  <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+</cac:ClassifiedTaxCategory>`,
+      fixed: `<cac:ClassifiedTaxCategory>
+  <cbc:ID>S</cbc:ID>
++  <cbc:Percent>19</cbc:Percent>
+  <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+</cac:ClassifiedTaxCategory>`,
+      note: "Für steuerfreie Positionen verwenden Sie stattdessen die Kategorie Z oder E mit Befreiungsgrund.",
+    },
+    related: ["br-co-04", "br-co-17", "br-e-10"],
     updated: U,
   },
 ];

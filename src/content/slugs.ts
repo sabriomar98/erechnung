@@ -35,6 +35,11 @@ export const ERROR_SLUGS = [
   "br-co-13",
   "br-co-17",
   "br-co-04",
+  "br-cl-23",
+  "br-cl-14",
+  "br-co-26",
+  "peppol-en16931-r001",
+  "br-s-01",
 ] as const;
 
 export const DYNAMIC_SLUGS = [
