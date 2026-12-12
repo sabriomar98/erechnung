@@ -12,7 +12,9 @@ const isDev = process.env.NODE_ENV === "development";
 const csp = [
   "default-src 'self'",
   // In dev, Vercel Analytics loads debug scripts from its CDN; in production they are same-origin.
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
+  // HBAgency (header bidding) loader script, hosted on CloudFront. Only the script host is allowed here;
+  // the bidder requests it makes (connect-src, img-src, frame-src) are NOT opened yet.
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://d3u598arehftfk.cloudfront.net${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
